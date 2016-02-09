@@ -1,1 +1,2 @@
-Welcome to the chord-progression-analyzer wiki!
+
+# What is Chord Progression Analyzer?
