@@ -1,0 +1,34 @@
+*Informationsarchitektur*
+Die zu speichernden Daten sollten im HDFS in einer sinnvollen Verzeichnisstruktur angelegt werden.
+Es ist daher in folgende Verzeichnisse unterschieden worden:
+/incoming
+/complete
+/failed
+
+In /incoming wird die XML-Datei mit den aktuellen Charts abgelegt.
+In /complete wird eine JSON-Datei abgelegt, in der sämtliche Lieder mit Akkordreihenfolgen gespeichert sind.
+In /failed wird eine JSON-Datei mit allen Liedern gespeichert, zu denen keine Akkordreihenfolgen ermittelt werden konnten.
+
+*Ausgabeformat (JSON)*
+[{
+    "title": "__Musiktitel__"
+    "acoustic_data": {
+      "intervals": [ __Integer-Array__ ],
+      "key": "__Grundtonart__",
+      "mode": __Moll oder Dur (Integer)__
+    },
+    "artist": "__Künstler__"
+  },
+...
+]
+
+*Datenquellen*
+Damit die Daten aus den einzelnen APIs
+
+*Workflow*
+
+*Implementierung*
+Oozie und Shell-Skript und Java
+
+*Offene Punkte / Ausblick*
+Skalierbarkeit, Komprimierung, etc. (in Skript schauen)
