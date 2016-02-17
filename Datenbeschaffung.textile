@@ -61,3 +61,4 @@ https://groups.google.com/a/cloudera.org/forum/#!topic/hue-user/uebYzi9G0bw
 ** Hier wäre es möglich die Charts in einzelne Verarbeitungsblöcke aufzuteilen und von verschiedenen Workern (mehrere Instanzen der Java Action) bearbeiten zu lassen. Anschließend müssten die Einzelergebnisse (JSON) der Worker wieder zusammengeführt werden.
 * Bisher werden Dateien unkomprimiert im HDFS abgelegt bzw. mit der Standard-Einstellung.
 * Es gibt für den Prototyp noch kein Rechtekonzept für die Speicherung der Dateien
+* Es ist noch kein Oozie Coordinator angelegt worden, damit der Workflow zeitgesteuert durchgeführt wird.
