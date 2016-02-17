@@ -36,6 +36,7 @@ TODO: Warum JSON und nicht XML?
 ** https://developer.musicgraph.com/api-docs/v2/tracks
 ** https://developer.musicgraph.com/api-docs/v2/track-acoustical-features
 
+TODO: Auswahl der Datenquelle(n) mit Begründung.
 
 *Workflow*
 # Es wird erst die XML-Datei mit den Charts von der Last.FM-API geladen.
