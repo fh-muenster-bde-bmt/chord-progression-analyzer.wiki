@@ -61,9 +61,10 @@ Bei Durchführung für 10 Lieder über Hue brach der Workflow am Ende mit einer 
 Eine Recherche im Internet führte zu keiner Lösung. Andere User konnten das Problem auf fehlende Permissions zurückführen.
 https://groups.google.com/a/cloudera.org/forum/#!topic/hue-user/uebYzi9G0bw
 
+Damit der Workflow zu bestimmten Zeitpunkten automatisiert durchgeführt wird, muss ein Oozie Koordinator zum Workflow erstellt werden. Dieser kann bequem über Hue angelegt werden. Dabei ist insbesondere auf die Wahl der richtigen Zeitzone zu achten.
+
 *Offene Punkte / Ausblick*
 * Der bisherige Workflow verarbeitet die Lieder noch sequentiell
 ** Hier wäre es möglich die Charts in einzelne Verarbeitungsblöcke aufzuteilen und von verschiedenen Workern (mehrere Instanzen der Java Action) bearbeiten zu lassen. Anschließend müssten die Einzelergebnisse (JSON) der Worker wieder zusammengeführt werden.
 * Bisher werden Dateien unkomprimiert im HDFS abgelegt bzw. mit der Standard-Einstellung.
 * Es gibt für den Prototyp noch kein Rechtekonzept für die Speicherung der Dateien
-* Es ist noch kein Oozie Coordinator angelegt worden, damit der Workflow zeitgesteuert durchgeführt wird.
