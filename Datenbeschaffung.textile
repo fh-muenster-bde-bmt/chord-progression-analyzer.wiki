@@ -45,8 +45,16 @@ In /failed wird eine JSON-Datei mit allen Liedern gespeichert, zu denen keine Ak
 Für die Implementierung wird mit dem Tool Oozie eine Datenpipeline angelegt.
 Der erste Schritt ist eine Shell Action, die über curl die Charts lädt und danach im HDFS (Ordner /incoming) speichert.
 Der zweite Schritt ist eine Java Action, die den Rest des oben erläuterten Workflows abarbeitet.
+Das Java-Programm holt sich dabei die XML-Datei mit den Charts aus dem HDFS, parst sie und verknüpft die Lieder mit den Akkordstufen-Informationen. Anschließend werden die Ergebnisse zurück ins HDFS geschrieben.
 
-Besonderheiten bei der Implementierung
+Für die Oozie Datenpipeline ist es wichtig, dass sowohl das Shell-Skript "getCharts.sh" als auch die generierte JAR-Datei "fetcher.jar" im Oozie Workspace im HDFS abgespeichert werden (Verzeichnis lib). Die JAR-Datei muss runnable sein.
+
+Bei Durchführung für 10 Lieder brach der Workflow am Ende mit einer Fehlermeldung ab. Trotzdem sind die Dateien im HDFS korrekt abgelegt worden.
+<pre><code>JA017: Could not lookup launched hadoop Job ID [job_1455646315418_0005] which was associated with action [0000002-160216101340013-oozie-oozi-W@java-db58]. Failing this action!
+</code></pre>
+
+Eine Recherche im Internet führte zu keiner Lösung. Andere User konnten das Problem auf fehlende Permissions zurückführen.
+https://groups.google.com/a/cloudera.org/forum/#!topic/hue-user/uebYzi9G0bw
 
 *Offene Punkte / Ausblick*
 Skalierbarkeit, Komprimierung, etc. (in Skript schauen)
