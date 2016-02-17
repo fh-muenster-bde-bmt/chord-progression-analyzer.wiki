@@ -1,9 +1,9 @@
 *Informationsarchitektur*
 Die zu speichernden Daten sollten im HDFS in einer sinnvollen Verzeichnisstruktur angelegt werden.
 Es ist daher in folgende Verzeichnisse unterschieden worden:
-/incoming
-/complete
-/failed
+* /incoming
+* /complete
+* /failed
 
 In /incoming wird die XML-Datei mit den aktuellen Charts abgelegt.
 In /complete wird eine JSON-Datei abgelegt, in der sämtliche Lieder mit Akkordreihenfolgen gespeichert sind.
