@@ -49,7 +49,7 @@ Das Java-Programm holt sich dabei die XML-Datei mit den Charts aus dem HDFS, par
 
 Für die Oozie Datenpipeline ist es wichtig, dass sowohl das Shell-Skript "getCharts.sh" als auch die generierte JAR-Datei "fetcher.jar" im Oozie Workspace im HDFS abgespeichert werden (Verzeichnis lib). Die JAR-Datei muss runnable sein.
 
-Bei Durchführung für 10 Lieder brach der Workflow am Ende mit einer Fehlermeldung ab. Trotzdem sind die Dateien im HDFS korrekt abgelegt worden.
+Bei Durchführung für 10 Lieder über Hue brach der Workflow am Ende mit einer Fehlermeldung ab. Trotzdem sind die Dateien im HDFS korrekt abgelegt worden.
 <pre><code>JA017: Could not lookup launched hadoop Job ID [job_1455646315418_0005] which was associated with action [0000002-160216101340013-oozie-oozi-W@java-db58]. Failing this action!
 </code></pre>
 
