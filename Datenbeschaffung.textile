@@ -57,4 +57,7 @@ Eine Recherche im Internet führte zu keiner Lösung. Andere User konnten das Pr
 https://groups.google.com/a/cloudera.org/forum/#!topic/hue-user/uebYzi9G0bw
 
 *Offene Punkte / Ausblick*
-Skalierbarkeit, Komprimierung, etc. (in Skript schauen)
+* Der bisherige Workflow verarbeitet die Lieder noch sequentiell
+** Hier wäre es möglich die Charts in einzelne Verarbeitungsblöcke aufzuteilen und von verschiedenen Workern (mehrere Instanzen der Java Action) bearbeiten zu lassen. Anschließend müssten die Einzelergebnisse (JSON) der Worker wieder zusammengeführt werden.
+* Bisher werden Dateien unkomprimiert im HDFS abgelegt bzw. mit der Standard-Einstellung.
+* Es gibt für den Prototyp noch kein Rechtekonzept für die Speicherung der Dateien
