@@ -9,10 +9,7 @@ In /incoming wird die XML-Datei mit den aktuellen Charts abgelegt.
 In /complete wird eine JSON-Datei abgelegt, in der sämtliche Lieder mit Akkordreihenfolgen gespeichert sind.
 In /failed wird eine JSON-Datei mit allen Liedern gespeichert, zu denen keine Akkordreihenfolgen ermittelt werden konnten.
 
-TODO: Access Control Regeln und Organisation der Daten für Mandantenfähigkeit erläutern (wer bekommt welche Rechte auf welchen Ordner und was ist dafür zu tun?)
-
-TODO: Bisher werden Dateien unkomprimiert im HDFS abgelegt bzw. mit der Standard-Einstellung.
-** JSON-Format schon kompakt, Komprimierung erfordert mehr Rechenleistung
+Auf eine zusätzliche Komprimierung der Daten im HDFS wurde verzichtet, da das weiter unten beschriebene JSON-Ausgabeformat schon sehr kompakt ist. Eine Komprimierung erfordert zudem eine höhere Rechenleistung.
 
 *Ausgabeformat (JSON)*
 [{
@@ -69,3 +66,4 @@ Damit der Workflow zu bestimmten Zeitpunkten automatisiert durchgeführt wird, m
 *Offene Punkte / Ausblick*
 * Der bisherige Workflow verarbeitet die Lieder noch sequentiell
 ** Hier wäre es möglich die Charts in einzelne Verarbeitungsblöcke aufzuteilen und von verschiedenen Workern (mehrere Instanzen der Java Action) bearbeiten zu lassen. Anschließend müssten die Einzelergebnisse (JSON) der Worker wieder zusammengeführt werden.
+* TODO: Access Control Regeln und Organisation der Daten für Mandantenfähigkeit erläutern (wer bekommt welche Rechte auf welchen Ordner und was ist dafür zu tun?)
