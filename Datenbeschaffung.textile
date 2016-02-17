@@ -9,6 +9,8 @@ In /incoming wird die XML-Datei mit den aktuellen Charts abgelegt.
 In /complete wird eine JSON-Datei abgelegt, in der sämtliche Lieder mit Akkordreihenfolgen gespeichert sind.
 In /failed wird eine JSON-Datei mit allen Liedern gespeichert, zu denen keine Akkordreihenfolgen ermittelt werden konnten.
 
+TODO: Access Control Regeln und Organisation der Daten für Mandantenfähigkeit erläutern.
+
 *Ausgabeformat (JSON)*
 [{
     "title": "__Musiktitel__"
