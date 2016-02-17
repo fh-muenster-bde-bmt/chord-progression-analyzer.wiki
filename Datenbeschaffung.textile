@@ -24,7 +24,7 @@ TODO: Access Control Regeln und Organisation der Daten für Mandantenfähigkeit 
 ...
 ]
 
-TODO: Warum JSON und nicht XML?
+JSON ist im Vergleich zu XML ein kompakteres Format und lässt sich mit weniger Entwicklungsaufwand auslesen und erzeugen. Einzelne XML-Nodes zu adressieren und auszulesen, ist in der Regel aufwendiger.
 
 *Datenquellen*
 * Audioscrobbler (Last FM)
