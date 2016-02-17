@@ -67,4 +67,5 @@ Damit der Workflow zu bestimmten Zeitpunkten automatisiert durchgeführt wird, m
 * Der bisherige Workflow verarbeitet die Lieder noch sequentiell
 ** Hier wäre es möglich die Charts in einzelne Verarbeitungsblöcke aufzuteilen und von verschiedenen Workern (mehrere Instanzen der Java Action) bearbeiten zu lassen. Anschließend müssten die Einzelergebnisse (JSON) der Worker wieder zusammengeführt werden.
 * Bisher werden Dateien unkomprimiert im HDFS abgelegt bzw. mit der Standard-Einstellung.
+** TODO: Begründen wieso gerade so!
 * Es gibt für den Prototyp noch kein Rechtekonzept für die Speicherung der Dateien
