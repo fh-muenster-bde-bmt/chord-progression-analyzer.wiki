@@ -26,7 +26,8 @@ Es werden zwei unterschiedliche Datenquellen verwendet:
 Es handelt sich dabei um frei zugängliche APIs, die jedoch mit Beschränkungen versehen sind (max. Anzahl von Anfragen je Zeiteinheit). Die Beschränkungen sind für den Prototypen akzeptabel bzw. können umgangen werden.
 
 ## Ingest
-https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Preparation-&-Ingest
+In diesem Teil wird Datenaufnahme in das HDFS näher erläutert.
+https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Ingest
 
 ## Staging
 ## Processing
