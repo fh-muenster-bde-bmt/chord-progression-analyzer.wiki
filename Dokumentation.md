@@ -47,9 +47,10 @@ In /complete wird eine JSON-Datei abgelegt, in der sämtliche Lieder mit Akkordr
 In /failed wird eine JSON-Datei mit allen Liedern gespeichert, zu denen keine Akkordreihenfolgen ermittelt werden konnten.
 Ein /working-Verzeichnis ist nicht notwendig, da die Zwischenergebnisse im Arbeitsspeicher gehalten werden. Erst bei zu vielen gleichzeitigen Workern auf einer Maschine sollte eine Persistierung erfolgen. 
 
-Auf eine zusätzliche Komprimierung der Daten im HDFS wurde verzichtet, da das weiter unten beschriebene JSON-Ausgabeformat schon sehr kompakt ist. Eine Komprimierung erfordert zudem eine höhere Rechenleistung.
+Auf eine zusätzliche Komprimierung der Daten im HDFS wurde verzichtet, da das weiter unten beschriebene JSON-Ausgabeformat schon sehr kompakt ist. Eine Komprimierung erfordert zudem eine höhere Rechenleistung. 
 
 ### Datenformat
+Als Datenformat wurde eine JSON-Repräsentation gewählt:
 {
     "title": "__Musiktitel__",
     "intervals": [ __Integer-Array__ ],
