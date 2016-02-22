@@ -27,7 +27,8 @@ Es handelt sich dabei um frei zugängliche APIs, die jedoch mit Beschränkungen 
 
 ## Ingest
 In diesem Teil wird Datenaufnahme in das HDFS näher erläutert.
-https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Ingest
+
+Warum kommen Flume, Spark Streaming, Sqoop etc. nicht in Frage? Wie wurde es stattdessen realisiert?
 
 ## Staging
 Auswahl und Erläuterung von:
