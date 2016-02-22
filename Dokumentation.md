@@ -81,6 +81,8 @@ Spark, Spark ML, HBase, Solr
 Spring Boot, JQuery, Bootstrap
 ## Automation
 Oozie
+Wie sieht der Workflow aus? Warum Oozie? Vor- und Nachteile.
+
 ## Production
 Beschreibung von Cluster-Umgebung
 
