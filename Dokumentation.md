@@ -12,7 +12,19 @@ In der folgenden Abbildung ist die Toolkette der dafür notwendigen Big Data-Inf
 Die einzelnen Phasen der Verarbeitung werden in den folgenden Unterkapiteln nähern erläutert.
 
 ## Preparation
-https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Preparation-&-Ingest
+Es werden zwei unterschiedliche Datenquellen verwendet:
+
+* Audioscrobbler (Last FM)
+** Dort wird eine XML-Datei mit den aktuellen Charts geladen
+** http://ws.audioscrobbler.com/2.0/?method=geo.getTopTracks&api_key=0f7f9f27dfcb1edfab7c5e07615ab9a3&country=germany&limit=100
+
+* MusicGraph
+** Für jeden einzelnen Song werden über diese APIs Akkordstufenabfolgen bezogen. 
+** https://developer.musicgraph.com/api-docs/v2/tracks
+** https://developer.musicgraph.com/api-docs/v2/track-acoustical-features
+
+Es handelt sich dabei um frei zugängliche APIs, die jedoch mit Beschränkungen versehen sind (max. Anzahl von Anfragen je Zeiteinheit).
+
 ## Ingest
 https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Preparation-&-Ingest
 
