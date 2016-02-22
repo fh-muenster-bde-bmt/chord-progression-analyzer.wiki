@@ -47,10 +47,11 @@ In /complete wird eine JSON-Datei abgelegt, in der sämtliche Lieder mit Akkordr
 In /failed wird eine JSON-Datei mit allen Liedern gespeichert, zu denen keine Akkordreihenfolgen ermittelt werden konnten.
 Ein /working-Verzeichnis ist nicht notwendig, da die Zwischenergebnisse im Arbeitsspeicher gehalten werden. Erst bei zu vielen gleichzeitigen Workern auf einer Maschine sollte eine Persistierung erfolgen. 
 
-Auf eine zusätzliche Komprimierung der Daten im HDFS wurde verzichtet, da das weiter unten beschriebene JSON-Ausgabeformat schon sehr kompakt ist. Eine Komprimierung erfordert zudem eine höhere Rechenleistung. 
+Auf eine zusätzliche Komprimierung der Daten im HDFS wurde für den Prototyp verzichtet, da das weiter unten beschriebene JSON-Ausgabeformat schon sehr kompakt ist. Eine Komprimierung erfordert zudem eine höhere Rechenleistung. Wenn die Datenmenge später sehr groß wird, kann der Netzwerkverkehr dadurch ggf. stark ausgelastet werden. Da der Ausbau der Netzwerk-Infrastruktur mit besonderes hohen Kosten verbunden ist, ist der Einsatz einer Komprimierung sinnvoll.
 
 ### Datenformat
 Als Datenformat wurde eine JSON-Repräsentation gewählt:
+
 {
     "title": "__Musiktitel__",
     "intervals": [ __Integer-Array__ ],
@@ -60,6 +61,7 @@ Als Datenformat wurde eine JSON-Repräsentation gewählt:
 }
 
 ...
+TODO: Beispiel!!!
 
 JSON ist im Vergleich zu XML ein kompakteres Format und lässt sich mit weniger Entwicklungsaufwand auslesen und erzeugen. Einzelne XML-Nodes zu adressieren und auszulesen, ist in der Regel aufwendiger.
 
