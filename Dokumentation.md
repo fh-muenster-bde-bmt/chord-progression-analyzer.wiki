@@ -15,10 +15,12 @@ Die einzelnen Phasen der Verarbeitung werden in den folgenden Unterkapiteln näh
 Es werden zwei unterschiedliche Datenquellen verwendet:
 
 * Audioscrobbler (Last FM)
+
 ** Dort wird eine XML-Datei mit den aktuellen Charts geladen
 ** http://ws.audioscrobbler.com/2.0/?method=geo.getTopTracks&api_key=0f7f9f27dfcb1edfab7c5e07615ab9a3&country=germany&limit=100
 
 * MusicGraph
+
 ** Für jeden einzelnen Song werden über diese APIs Akkordstufenabfolgen bezogen. 
 ** https://developer.musicgraph.com/api-docs/v2/tracks
 ** https://developer.musicgraph.com/api-docs/v2/track-acoustical-features
