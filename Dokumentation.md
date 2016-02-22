@@ -47,7 +47,7 @@ In /complete wird eine JSON-Datei abgelegt, in der sämtliche Lieder mit Akkordr
 In /failed wird eine JSON-Datei mit allen Liedern gespeichert, zu denen keine Akkordreihenfolgen ermittelt werden konnten.
 Ein /working-Verzeichnis ist nicht notwendig, da die Zwischenergebnisse im Arbeitsspeicher gehalten werden. Erst bei zu vielen gleichzeitigen Workern auf einer Maschine sollte eine Persistierung erfolgen. 
 
-Auf eine zusätzliche Komprimierung der Daten im HDFS wurde für den Prototyp verzichtet, da das weiter unten beschriebene JSON-Ausgabeformat schon sehr kompakt ist. Eine Komprimierung erfordert zudem eine höhere Rechenleistung. Wenn die Datenmenge später sehr groß wird, kann der Netzwerkverkehr dadurch ggf. stark ausgelastet werden. Da der Ausbau der Netzwerk-Infrastruktur mit besonderes hohen Kosten verbunden ist, ist der Einsatz einer Komprimierung sinnvoll.
+Auf eine zusätzliche Komprimierung der Daten im HDFS wurde für den Prototyp verzichtet, da das weiter unten beschriebene JSON-Ausgabeformat schon sehr kompakt ist. Eine Komprimierung erfordert zudem eine höhere Rechenleistung. Wenn die Datenmenge später sehr groß wird, kann der Netzwerkverkehr dadurch ggf. stark ausgelastet werden. Da der Ausbau der Netzwerk-Infrastruktur mit besonderes hohen Kosten verbunden ist, ist der Einsatz einer Komprimierung sinnvoll. Einen guten Kompromiss zwischen hoher Rechenleistung und Komprimierungsstärke stellt Snappy dar.
 
 ### Datenformat
 Als Datenformat wurde eine JSON-Repräsentation gewählt:
@@ -60,20 +60,18 @@ Als Datenformat wurde eine JSON-Repräsentation gewählt:
     "artist": "__Künstler__"
 }
 
-...
-TODO: Beispiel!!!
+
+**Beispiel**:
+
+{"title":"Lean On (feat. MØ & DJ Snake)","intervals":["4","10","2","3","9","10","2","8","2","2","8","2","2","8","2","2","3","7","2","8","2","2","3","5","2","5","5","2","2","3","5","2","2","10","2","3","7","2","8","2","2","8","2","2","8","2","2","3","5","2","2","8","2","2","3","5","2","2","8","2","2","3","5","2","2","8","2","2","3","5","2","2","8","2","2","3","5","2","2","8","2","2","3","5","2","2","10","2","3","5","2","2","10","2","10","2","10","2","3","7","2"],"artist":"Major Lazer","key":"Gm","mode":1}
+
+Jeder Datensatz wird in dem oben definierten Format hintereinander in einer Datei abgespeichert.
 
 JSON ist im Vergleich zu XML ein kompakteres Format und lässt sich mit weniger Entwicklungsaufwand auslesen und erzeugen. Einzelne XML-Nodes zu adressieren und auszulesen, ist in der Regel aufwendiger.
 
-Auswahl und Erläuterung von:
-- Dateiformate
-- Komprimierungsformate
+**@Theresa**: Access Control Regeln und Organisation der Daten für Mandantenfähigkeit erläutern. Evtl. mit in das Kapitel Informationsarchitektur aufnehmen.
 
-Erläuterung geeigneter Strategien für das Aufteilen der Daten in HDFS.
-
-Access Control Regeln und Organisation der Daten für Mandantenfähigkeit erläutern.
-
-Regeln für Retention/Lifecycle/Data Management erläutern.
+**Regeln für Retention/Lifecycle/Data Management erläutern. ?????? (Gibt 10 Punkte)**
 
 ## Processing
 Transformation, Analytics, Machine Learning
