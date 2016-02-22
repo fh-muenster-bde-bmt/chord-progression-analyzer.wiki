@@ -13,10 +13,10 @@ Auf eine zusätzliche Komprimierung der Daten im HDFS wurde verzichtet, da das w
 
 *Ausgabeformat (JSON)*
 {
-    "title": "__Musiktitel__"
+    "title": "__Musiktitel__",
     "intervals": [ __Integer-Array__ ],
     "key": "__Grundtonart__",
-    "mode": __Moll oder Dur (Integer)__
+    "mode": __Moll oder Dur (Integer)__,
     "artist": "__Künstler__"
 }
 ...
@@ -33,7 +33,7 @@ JSON ist im Vergleich zu XML ein kompakteres Format und lässt sich mit weniger 
 ** https://developer.musicgraph.com/api-docs/v2/tracks
 ** https://developer.musicgraph.com/api-docs/v2/track-acoustical-features
 
-TODO: Auswahl der Datenquelle(n) mit Begründung.
+Es handelt sich dabei um frei zugängliche APIs, die jedoch mit Beschränkungen versehen sind (max. Anzahl von Requests je Zeitdauer).
 
 *Workflow*
 # Es wird erst die XML-Datei mit den Charts von der Last.FM-API geladen.
