@@ -35,6 +35,33 @@ Stattdessen wurde ein klassisches Java-Programm entwickelt, welches Musikstücke
 Das Programm wird im Prototypen sequenziell ausgeführt, ist jedoch grundlegend parallelisierbar. Die Charts könnten in einzelne Datenbereiche partitioniert und auf mehrere Worker-Instanzen des Programms aufgeteilt werden.
 
 ## Staging
+### Informationsarchitektur
+Die zu speichernden Daten sollten im HDFS in einer sinnvollen Verzeichnisstruktur angelegt werden, die eine parallelisierte Verarbeitung erlaubt.
+Es ist daher in folgende Verzeichnisse unterschieden worden:
+* /incoming
+* /complete
+* /failed
+
+In /incoming wird die XML-Datei mit den aktuellen Charts abgelegt.
+In /complete wird eine JSON-Datei abgelegt, in der sämtliche Lieder mit Akkordreihenfolgen gespeichert sind.
+In /failed wird eine JSON-Datei mit allen Liedern gespeichert, zu denen keine Akkordreihenfolgen ermittelt werden konnten.
+Ein /working-Verzeichnis ist nicht notwendig, da die Zwischenergebnisse im Arbeitsspeicher gehalten werden. Erst bei zu vielen gleichzeitigen Workern auf einer Maschine sollte eine Persistierung erfolgen. 
+
+Auf eine zusätzliche Komprimierung der Daten im HDFS wurde verzichtet, da das weiter unten beschriebene JSON-Ausgabeformat schon sehr kompakt ist. Eine Komprimierung erfordert zudem eine höhere Rechenleistung.
+
+### Datenformat
+{
+    "title": "__Musiktitel__",
+    "intervals": [ __Integer-Array__ ],
+    "key": "__Grundtonart__",
+    "mode": __Moll oder Dur (Integer)__,
+    "artist": "__Künstler__"
+}
+
+...
+
+JSON ist im Vergleich zu XML ein kompakteres Format und lässt sich mit weniger Entwicklungsaufwand auslesen und erzeugen. Einzelne XML-Nodes zu adressieren und auszulesen, ist in der Regel aufwendiger.
+
 Auswahl und Erläuterung von:
 - Dateiformate
 - Komprimierungsformate
