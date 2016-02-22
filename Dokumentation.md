@@ -2,7 +2,7 @@
 # Einführung
 Innerhalb von Musikstücken gibt es Akkordabfolgen, die immer wiederkehrend auftreten. Bisher gibt es keine frei zugängliche Auswertung über in den Charts vorkommenden Akkordfolgen. Dies ist insbesondere deshalb von Relevanz, um Ähnlichkeiten der Melodien verschiedener Lieder zu identifizieren und ggf. Musik-Plagiate aufzudecken.
  
-Es sollen sämtliche Lieder auf ähnliche Akkordfolgen untersucht werden. Dafür sollen Muster von Akkordstufen-Sprüngen aus einem Lied identifiziert und gegen alle anderen Lieder geprüft werden. Der Algorithmus bildet dabei aus den Intervallen der Lieder 3er-Fragmente (3-Gramme) und vergleicht diese miteinander. Anschließend wird auf Basis der Schnittmenge das Ähnlichkeitsmaß (Dice-Koeffizient) gebildet.
+Es sollen sämtliche Lieder auf ähnliche Akkordfolgen untersucht werden. Dafür sollen Muster von Akkordstufen-Sprüngen aus einem Lied identifiziert und gegen alle anderen Lieder geprüft werden. Der Algorithmus bildet dabei aus den Intervallen der Lieder 3er-Fragmente (_3-Gramme_) und vergleicht diese miteinander. Anschließend wird auf Basis der Schnittmenge das Ähnlichkeitsmaß (_Dice-Koeffizient_) gebildet.
 
 # Konzeption und Umsetzung der Toolkette
 In der folgenden Abbildung ist die Toolkette der dafür notwendigen Big Data-Infrastruktur skizziert.
@@ -28,7 +28,7 @@ Es handelt sich dabei um frei zugängliche APIs, die jedoch mit Beschränkungen 
 ## Ingest
 In diesem Teil wird Datenaufnahme in das HDFS näher erläutert.
 
-Warum kommen Flume, Spark Streaming, Sqoop etc. nicht in Frage? Wie wurde es stattdessen realisiert?
+Flume und Spark Streaming wurden nicht verwendet, da diese Tools auf Streaming-Daten basieren. Die innerhalb dieses Projektes angesprochenen APIs liefern dagegen keine kontinuierlichen Datenflüsse, sondern beim Aufruf dynamisch generierte Daten (in XML/JSON). Streaming-APIs konnten für den Anwendungsfall nicht gefunden werden.
 
 ## Staging
 Auswahl und Erläuterung von:
