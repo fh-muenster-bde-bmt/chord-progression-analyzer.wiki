@@ -7,7 +7,7 @@ Es sollen sämtliche Lieder auf ähnliche Akkordfolgen untersucht werden. Dafür
 # Konzeption und Umsetzung der Toolkette
 In der folgenden Abbildung ist die Toolkette der dafür notwendigen Big Data-Infrastruktur skizziert.
 
-%Bild%
+![Toolkette](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/architektur.png)
 
 Die einzelnen Phasen der Verarbeitung werden in den folgenden Unterkapiteln nähern erläutert.
 
