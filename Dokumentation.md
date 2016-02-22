@@ -30,11 +30,26 @@ In diesem Teil wird Datenaufnahme in das HDFS näher erläutert.
 https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Ingest
 
 ## Staging
+Auswahl und Erläuterung von:
+- Dateiformate
+- Komprimierungsformate
+
+Erläuterung geeigneter Strategien für das Aufteilen der Daten in HDFS.
+
+Access Control Regeln und Organisation der Daten für Mandantenfähigkeit erläutern.
+
+Regeln für Retention/Lifecycle/Data Management erläutern.
+
 ## Processing
-## Transformation
+Transformation, Analytics, Machine Learning
+
+Spark, Spark ML, HBase, Solr
 ## Access
+Spring Boot, JQuery, Bootstrap
 ## Automation
+Oozie
 ## Production
+Beschreibung von Cluster-Umgebung
 
 # Zusammenfassung
 Was haben wir erreicht? Was hat nicht so gut geklappt?
