@@ -14,11 +14,9 @@ Auf eine zusätzliche Komprimierung der Daten im HDFS wurde verzichtet, da das w
 *Ausgabeformat (JSON)*
 [{
     "title": "__Musiktitel__"
-    "acoustic_data": {
-      "intervals": [ __Integer-Array__ ],
-      "key": "__Grundtonart__",
-      "mode": __Moll oder Dur (Integer)__
-    },
+    "intervals": [ __Integer-Array__ ],
+    "key": "__Grundtonart__",
+    "mode": __Moll oder Dur (Integer)__
     "artist": "__Künstler__"
   },
 ...
