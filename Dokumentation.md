@@ -30,6 +30,10 @@ In diesem Teil wird Datenaufnahme in das HDFS näher erläutert.
 
 Flume und Spark Streaming wurden nicht verwendet, da diese Tools auf Streaming-Daten basieren. Die innerhalb dieses Projektes angesprochenen APIs liefern dagegen keine kontinuierlichen Datenflüsse, sondern beim Aufruf dynamisch generierte Daten (in XML/JSON). Streaming-APIs konnten für den Anwendungsfall nicht gefunden werden.
 
+Stattdessen wurde ein klassisches Java-Programm entwickelt, welches Musikstücke inkl. Künstler und Titel in einer XML-Repräsentation (vgl. Audioscrobbler) liest. Die Musikstücke werden innerhalb des Programms über Aufrufe gegen die MusicGraph-APIs um Akkordstufen-Informationen angereichert und in einem JSON-Format im HDFS abgelegt.
+
+Das Programm wird im Prototypen sequenziell ausgeführt, ist jedoch grundlegend parallelisierbar. Die Charts könnten in einzelne Datenbereiche partitioniert und auf mehrere Worker-Instanzen des Programms aufgeteilt werden.
+
 ## Staging
 Auswahl und Erläuterung von:
 - Dateiformate
