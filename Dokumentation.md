@@ -23,7 +23,7 @@ Es werden zwei unterschiedliche Datenquellen verwendet:
  * https://developer.musicgraph.com/api-docs/v2/tracks
  * https://developer.musicgraph.com/api-docs/v2/track-acoustical-features
 
-Es handelt sich dabei um frei zugängliche APIs, die jedoch mit Beschränkungen versehen sind (max. Anzahl von Anfragen je Zeiteinheit).
+Es handelt sich dabei um frei zugängliche APIs, die jedoch mit Beschränkungen versehen sind (max. Anzahl von Anfragen je Zeiteinheit). Die Beschränkungen sind für den Prototypen akzeptabel bzw. können umgangen werden.
 
 ## Ingest
 https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Preparation-&-Ingest
