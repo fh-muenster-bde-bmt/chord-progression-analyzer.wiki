@@ -77,14 +77,22 @@ JSON ist im Vergleich zu XML ein kompakteres Format und lässt sich mit weniger 
 Transformation, Analytics, Machine Learning
 
 Spark, Spark ML, HBase, Solr
+
+N-Gramm-Algorithmus erläutern
+
 ## Access
 Spring Boot, JQuery, Bootstrap
+
 ## Automation
 Oozie
 Wie sieht der Workflow aus? Warum Oozie? Vor- und Nachteile.
 
 ## Production
 Beschreibung von Cluster-Umgebung
+
+Was nutzen wir? Warum nutzen wir das? Vor- und Nachteile
+
+Was muss getan werden, damit wir produktiv gehen können?
 
 # Zusammenfassung
 Was haben wir erreicht? Was hat nicht so gut geklappt?
