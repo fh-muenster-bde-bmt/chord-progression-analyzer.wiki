@@ -83,6 +83,8 @@ N-Gramm-Algorithmus erläutern
 ## Access
 Spring Boot, JQuery, Bootstrap
 
+**@Tim**: Bitte deine Arbeit dokumentieren! Nimm das was du präsentieren willst und beschreib das hier.
+
 ## Automation
 Oozie
 Wie sieht der Workflow aus? Warum Oozie? Vor- und Nachteile.
