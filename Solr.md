@@ -1,8 +1,6 @@
 # Übung 4 - Solr
 
 
-[TOC]
-
 ##Hinweise
 Es wird HDP 2.3 verwendet
 Spring Boot
