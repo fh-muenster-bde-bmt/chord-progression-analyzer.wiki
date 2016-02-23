@@ -1,4 +1,4 @@
-# Übung 4 - Solr
+# Solr
 
 
 ##Hinweise
