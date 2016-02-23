@@ -18,8 +18,11 @@ Verzeichnis wechseln: [/opt/lucidworks-hdpsearch/solr/](http://)
 Folgenden Befehl in der Konsole ausführen:
 `bin/solr create -c bde -d basic_configs`
 
+
 Erläuterung:
+
 -c < name > : Name des Cores
+
 -d < configdir > : Ordner der Konfiguration
 
 
@@ -43,7 +46,9 @@ Folgende Angaben müssen in der Datei ergänzt werden:
 ```
 
 Erläuterung:
+
 indexed = true: Feld wird in den Index aufgenommen. Man kann danach suchen.
+
 stored = true: Feld wird gespeichert. Es kann später ausgegeben werden.
 
 
@@ -55,6 +60,7 @@ stored = true: Feld wird gespeichert. Es kann später ausgegeben werden.
 ```
 
 Erläuterung:
+
 Durch copyField werden die Eigenschaften/Informationen eines Feldes auf ein anderes kopiert.
 
 **Field Type**
@@ -74,7 +80,8 @@ Durch copyField werden die Eigenschaften/Informationen eines Feldes auf ein ande
 </fieldType>
 ```
 
-++Erläuterung: ++
+Erläuterung:
+
 Definition des N-Gram Feldes. Dabei wurde definiert, dass die autocomplete Funktion für zwischen 2 und 10 Zeichen funktioniert.
 
 
@@ -98,7 +105,9 @@ Befehl:
 java -Dtype=text/csv -Durl=http://localhost:8983/solr/bde/update -jar post.jar  songs.csv
 
 Erläuterung:
+
 -Dtype: Typ der Datei
+
 -Durl: URL des Cores
 
 
@@ -441,7 +450,6 @@ public class RestLet {
 				ArrayList<String> entry = new ArrayList<String>();
 				JSONObject jsonObject = (JSONObject) jsonArray.get(i);
 
-//				entry.add(jsonObject.getString("id"));
 				entry.add(jsonObject.getString("artist"));
 				entry.add(jsonObject.getString("title"));
 				entry.add(jsonObject.getString("score"));
