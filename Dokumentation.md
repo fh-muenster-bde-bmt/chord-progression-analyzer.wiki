@@ -177,8 +177,12 @@ Dafür wurde in den Dateien /etc/profile und /etc/yum.conf jeweils "export http_
 Aufgrund einer Portkollision mit Ambari wurde in der Datei /etc/sysconfig/jenkins der Parameter JENKINS_PORT auf "9998" geändert. Danach wurde Jenkins mit dem Konsolen-Befehl "service jenkins start" gestartet.
 
 Nach einem Aufruf des Jenkins im Browser konnte man über "Jenkins verwalten" zu "Plugins verwalten" gelangen. Dort musste in der Lasche "Erweiterte Einstellungen" ebenfalls ein Proxy konfiguriert werden, damit die Plugins "Git plugin" und "GitHub plugin" installiert werden konnten.
+Über "Jenkins verwalten" und "System konfigurieren" muss danach noch eine Maven Version hinzugefügt werden, die anschließend automatisch installiert wird.
 
-Was muss getan werden, damit wir produktiv gehen können?
+Im nächsten Schritt wurde ein Jenkins-Job für ein Maven Projekt angelegt und auf das Repository "git@github.com:...." verwiesen. Ebenso wurde ein SSH-Public-Key auf der Maschine erzeugt, welcher auf GitHub in den Settings hinzugefügt wurde.
+
+Eine Ausführung des Jobs lieferte einen Connection Timeout.
+
 
 # Zusammenfassung
 Was haben wir erreicht? Was hat nicht so gut geklappt?
