@@ -74,7 +74,7 @@ JSON ist im Vergleich zu XML ein kompakteres Format und lässt sich mit weniger 
 ## Processing
 In diesem Abschnitt wird die Datenverarbeitung näher erläutert. Ziel ist es, aus den eingelesenen Daten (siehe Abschnitt Preparation/Ingest/Staging) Übereinstimmungen zwischen den Musik Titel zu ermitteln.
 
-Details zur Umsetzung befinden sich auf folgender Wiki-Seite:
+Details zur Umsetzung befinden sich auf folgender Wiki-Seite:  
 https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Processing
 
 Zum Einsatz kommen dabei hauptsächlich:
