@@ -84,7 +84,8 @@ N-Gramme zerteilen die Intervalle in einzelne Fragmente.
 Im Rahmen dieses Projektes wurden 3er-Fragmente als geeignete Größe auf Basis stichprobenartiger Intervall-Längen identifiziert. Außerdem beschreibt J. Batke in seiner Dissertation die N-Gramm-Länge von 3 im Melodievergleich als beste Größe. [3]
 Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese miteinander verglichen und darüber die Schnittmenge ermittelt.
 Das Ähnlichkeitsmaß ergibt sich aus dem sogenannten Dice-Koeffizient:
-%Formel%
+
+![Dice-Koeffizient](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/DiceFormel.png)
 
 **Beispiel**:
 
