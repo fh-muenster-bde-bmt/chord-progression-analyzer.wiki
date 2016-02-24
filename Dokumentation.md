@@ -81,7 +81,7 @@ Spark, Spark ML, HBase, Solr
 ### Machine Learning Algorithmus
 Zur Bestimmung der Ähnlichkeit zweier Songs werden N-Gramme zu den jeweiligen Musik-Intervallen gebildet.
 N-Gramme zerteilen die Intervalle in einzelne Fragmente.
-Im Rahmen dieses Projektes wurden 3er-Fragmente als geeignete Größe auf Basis stichprobenartiger Intervall-Längen identifiziert. Außerdem beschreibt J. Batke die N-Gramm-Länge von 3 im Melodievergleich als beste Größe. [3]
+Im Rahmen dieses Projektes wurden 3er-Fragmente als geeignete Größe auf Basis stichprobenartiger Intervall-Längen identifiziert. Außerdem beschreibt J. Batke in seiner Dissertation die N-Gramm-Länge von 3 im Melodievergleich als beste Größe. [3]
 Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese miteinander verglichen und darüber die Schnittmenge ermittelt.
 Das Ähnlichkeitsmaß ergibt sich aus dem sogenannten Dice-Koeffizient:
 %Formel%
@@ -93,13 +93,13 @@ Um auf die Daten zugreifen zu können und nach Übereinstimmungen in Songs zu su
 
 Es genügt, wenn der Nutzer nur eines der beiden Felder ausfüllt. Sobald er auf Suchen klickt, werden ihm alle Ergebnisse angezeigt, die zum jeweiligen Künstler oder Song gefunden wurden. In der Übersicht hat der Nutzer dann die Möglichkeit eine konkrete Künstler-Song-Kombination auszuwählen, um diese mit anderen populären Songs zu vergleichen.
 
-//tbd Screenshot search
+![Chord Search](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/screenshot%20search.JPG)
 
 Die auto-complete Funktionalität wurde mit Solr umgesetzt. Solr bietet den Vorteil, dass es über eine Rest API angesprochen werden kann und dadurch eine komfortable Zugriffsmöglichkeit auf den Serverprozess bereitstellt. Für dieses Projekt wurde lediglich ein Core zur Indexierung angelegt, da es für den Umfang an Daten vollkommen ausreichend ist. Solr bietet mit Solr Cloud jedoch die Möglichkeit eine Verteilung auf mehrere Rechner vorzunehmen und dadruch das System skalierbar zu machen. Das ist auch die Grund, warum wir uns gegen Lucene entschieden haben, da es lediglich für eine Maschine ausgelegt ist. Zusammenfassend lässt sich sagen, dass Solr eine Plattform ist, "die – basierend auf Lucene – Eigenschaften wie Caching, ein Index-Schema sowie Replikation hinzufügt und innerhalb eines Webservers bereitstellt. Sie ergänze die Infrastruktur, die man für Lucene in aller Regel früher oder später benötige." [2]
 
 Sobald man einen konkreten Song ausgewählt hat, wird dessen ID an HBase übergeben. HBase liefert daraufhin eine Liste mit den 10 ähnlichsten Songs und ihren Score-Werten zurück. Die Score-Werte wurden im Vorfeld berechnet (vgl. Kapitel XXX) und geben basierend auf dem N-Gram Algorithmus die Übereinstimmung mit dem angegebenen Song in Prozent an.
 
-//tbd Screenshot result
+![Ergebnisse](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/screenshot%20result.JPG)
 
 Details zur Umsetzung mit Solr befinden sich auf folgender Wiki-Seite:
 
