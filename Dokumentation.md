@@ -2,7 +2,7 @@
 # Einführung
 Wem ist das noch nicht passiert: Man hört einen Song im Radio, der einem bekannt vorkommt. Das kann mit unterschiedlichen Aspekten zusammenhängen: Melodie, Rhythmus, Akkordfolgen, usw.
 
-Mit unserem Projekt möchten wir ein prototypisches System entwickeln, mit dem Akkordfolgen populärer Songs miteinander verglichen werden. Da die Anzahl der Akkorde auf 12 beschränkt ist, treten bestimmt Akkordabfolgen häufiger auf. Unser System soll die Akkordmuster eines angegebenen Songs identifizieren und mit allen Akkordmustern aller anderen Songs im System vergleichen. Dadurch soll mit Hilfe eines Score-Wertes eine Auskunft darüber gegeben werden, wie groß die Übereinstimmung zweier Songs (im Hinblick auf Akkordmuster) ist.
+Mit unserem Projekt möchten wir ein prototypisches System entwickeln, mit dem Akkordfolgen populärer Songs miteinander verglichen werden. Da die Anzahl der Akkorde auf 12 beschränkt ist, treten bestimmte Akkordabfolgen häufiger auf. Unser System soll die Akkordmuster eines angegebenen Songs identifizieren und mit allen Akkordmustern aller anderen Songs im System vergleichen. Dadurch soll mit Hilfe eines Score-Wertes eine Auskunft darüber gegeben werden, wie groß die Übereinstimmung zweier Songs (im Hinblick auf Akkordmuster) ist.
 
 # Konzeption und Umsetzung der Toolkette
 In der folgenden Abbildung ist die Toolkette der dafür notwendigen Big Data-Infrastruktur skizziert.
