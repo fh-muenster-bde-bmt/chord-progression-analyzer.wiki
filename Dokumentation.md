@@ -89,8 +89,10 @@ Spring Boot, JQuery, Bootstrap
 Zur Automatisierung der Toolkette wird eine Apache Oozie Datapipeline verwendet. 
 Oozie ist ein zeit- und ereignisgesteuertes Workflow-Management-System, welches sehr gut in den Apache Hadoop Stack integrierbar ist. Es unterstützt eine Vielzahl von Hadoop Jobs, aber auch systemspezifische Jobs (wie z.B. Shell und Java-Ausführung). Außerdem hat es den Anspruch skalierbar, zuverlässig und erweiterbar zu sein. [1] Alternativen sind Azkaban und Luigi.
 
-Zur Verwaltung der Oozie Workflows wird das webbasierte Tool Hue verwendet.
-Wie sieht der Workflow aus? Warum Oozie? Vor- und Nachteile.
+Zur Verwaltung der Oozie Workflows wird das webbasierte Tool _Hue_ verwendet anstatt einer Ausführung auf der Konsole.
+
+Im ersten Schritt wird der Workflow Editor in Hue (http://10.60.67.3:8000/oozie/list_workflows/) aufgerufen. Dort muss ein neuer Workflow erstellt werden.
+
 
 ## Production
 Beschreibung von Cluster-Umgebung
