@@ -232,23 +232,10 @@ Eine Ausführung des Jobs lieferte einen Connection Timeout.
 # Zusammenfassung
 Es konnte innerhalb des Projektes eine vollständige Big Data-Toolkette für die Verarbeitung und Auswertung von Akkordstufenschritten geschaffen und demonstriert werden. 
 
-Während der Umsetzung traten einige Herausforderungen auf, die eine nähere Erläuterung erfordern. Zum Beispiel konnten die MusicGraph-APIs zu Songs teilweise keine Akkordinformationen liefern, sodass nicht alle Lieder aus den Charts abgedeckt sind. HBase ist während der Laufzeit vereinzelt in nicht nachstellbaren Konstellationen abgestürzt. Oozie erkannte nicht die inhaltliche Vollständigkeit der Workflow-Bearbeitung. Der Workflow kann z.B. erfolgreich durchlaufen und trotzdem sind einzelne Schritte nicht korrekt verarbeitet worden. 
+Während der Umsetzung traten einige Herausforderungen auf, die eine nähere Erläuterung erfordern. Zum Beispiel konnten die MusicGraph-APIs zu Songs teilweise keine Akkordinformationen liefern, sodass nicht alle Lieder aus den Charts abgedeckt sind. HBase ist während der Laufzeit vereinzelt in nicht nachstellbaren Konstellationen abgestürzt. Oozie erkannte nicht die inhaltliche Vollständigkeit der Workflow-Bearbeitung. Der Workflow konnte z.B. erfolgreich durchlaufen und trotzdem sind einzelne Schritte nicht korrekt verarbeitet worden. 
 
-Das System ist im Prototyp durch den Einsatz von Big Data-Komponenten bereits grundlegend skalierbar. Insbesondere beim Einspielen der Daten in das HDFS sollte noch eine Parallelisierung / Verteilung vorgenommen werden. Ggf. müssen dafür auch die APIs ausgetauscht oder Zugriffsanfragen kostenpflichtig ausgedehnt werden. Die restliche Toolkette ist bereits schon jetzt verteilt berechenbar.
-
-Was passiert, wenn das System skaliert?
-
-Herausforderungen:
-* **@Theresa**: Gibts hier noch was zu Spark? Wenn nicht streichen!
-
-# Ausblick
-Was muss noch gemacht werden?
-
-* Der bisherige Workflow verarbeitet die Lieder noch sequentiell
-** Hier wäre es möglich die Charts in einzelne Verarbeitungsblöcke aufzuteilen und von verschiedenen Workern (mehrere Instanzen der Java Action) bearbeiten zu lassen. Anschließend müssten die Einzelergebnisse (JSON) der Worker wieder zusammengeführt werden.
-
-Skalierbarkeit 
-(Solr Cloud anstatt einen Solr Core, Daten einspielen parallelisieren, andere APIs verwenden, Komprimierung der Daten)
+Das System ist im Prototyp durch den Einsatz von Big Data-Komponenten bereits grundlegend skalierbar. Insbesondere beim Einspielen der Daten in das HDFS (Ingest) sollte noch eine Verteilung in verschiedene parallel arbeitende Jobs vorgenommen werden. Bisher erfolgt die Verarbeitung noch sequenziell über eine Instanz eines Java-Programms. Das Programm ließe sich allerdings auch parallel in mehreren Instanzen (Workern) ausführen, sofern die Charts zuvor in Datenblöcke partitioniert werden. Ggf. müssen für eine Parallelverarbeitung auch die MusicGraph-APIs ausgetauscht oder Zugriffsanfragen pro Minute kostenpflichtig ausgedehnt werden. Ebenso sollten für Solr weitere Cores angelegt werden, damit eine Verteilung möglich ist. Spark und HBase skalieren bereits ohne weitere Anpassungen im Prototypen mit.
+Um einen Netzwerkoverhead zu vermeiden kann es sinnvoll sein die zu speichernden Daten im HDFS zu komprimieren. Dabei sollte ein Kompromiss zwischen hoher Rechenleistung und Datenmenge gewählt werden, z.B. Snappy.
 
 # Quellen
 [1] http://oozie.apache.org/
