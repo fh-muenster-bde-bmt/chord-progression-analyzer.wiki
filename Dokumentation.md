@@ -67,7 +67,9 @@ Als Datenformat wurde eine JSON-Repräsentation gewählt:
 
 Jeder Datensatz wird in dem oben definierten Format hintereinander in einer Datei abgespeichert.
 
-JSON ist im Vergleich zu XML ein kompakteres Format und lässt sich mit weniger Entwicklungsaufwand auslesen und erzeugen. Einzelne XML-Nodes zu adressieren und auszulesen, ist in der Regel aufwendiger.
+JSON ist im Vergleich zu XML ein kompakteres Format und lässt sich mit weniger Entwicklungsaufwand auslesen und erzeugen. Der wesentliche Vorteil von JSON im Vergleich zu XML liegt jedoch in der einfachen Handhabung. Da JSON selbst gültiges JavaScript darstellt, kann es direkt ausgeführt und somit in ein JavaScript-Objekt überführt werden. Allerding ist JSON nicht so flexibel wie XML. Diese hohe Flexibilität von XML schlägt sich in einem mächtigen DOM-Befehlssatz nieder. Hingegen ist mit JSON der Datenzugriff schneller und einfacher möglich. Ferner ist JSON sprach- und plattformunabhängig. 
+
+Auch wäre die Nutzung reinen Textes (Plaintext) eine Option gewesen. Plaintext besitzt den Vorteil, dass es unter Umständen schneller verarbeitet werden kann als JSON oder XML. Allerdings ist Plaintext in seiner Flexibilität eingeschränkt. Ferner fehlt ihm die Formalisierung und Standardisierung. Dies hat zur Folge, dass z. B. keine Schema-Validierungen genutzt werden können, um die schematische Korrektheit der ausgetauschten Informationen zu prüfen.
 
 ### Mandantenfähigkeit 
 Die Mandantenfähigkeit wurde in diesem Projekt nicht umgesetzt. Dieser Abschnitt dient der Diskussion verschiedener
