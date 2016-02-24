@@ -1,8 +1,7 @@
 
 # Einführung
-Innerhalb von Musikstücken gibt es Akkordabfolgen, die immer wiederkehrend auftreten. Bisher gibt es keine frei zugängliche Auswertung über in den Charts vorkommenden Akkordfolgen. Dies ist insbesondere deshalb von Relevanz, um Ähnlichkeiten der Melodien verschiedener Lieder zu identifizieren und ggf. Musik-Plagiate aufzudecken.
- 
-Es sollen sämtliche Lieder auf ähnliche Akkordfolgen untersucht werden. Dafür sollen Muster von Akkordstufen-Sprüngen aus einem Lied identifiziert und gegen alle anderen Lieder geprüft werden. Der Algorithmus bildet dabei aus den Intervallen der Lieder 3er-Fragmente (_3-Gramme_) und vergleicht diese miteinander. Anschließend wird auf Basis der Schnittmenge das Ähnlichkeitsmaß (_Dice-Koeffizient_) gebildet.
+Wem ist das noch nicht passiert: Man hört einen Song im Radio, der einem bekannt vorkommt. Das kann mit unterschiedlichen Aspekten zusammenhängen: Melodie, Rhythmus, Akkordfolgen, usw.
+Mit unserem Projekt möchten wir ein prototypisches System entwickeln, mit dem Akkordfolgen populärer Songs miteinander verglichen werden. Da die Anzahl der Akkord auf 12 beschränkt ist, treten bestimmt Akkordabfolgen häufiger auf. Unser System soll die Akkordmuster eines angegebenen Songs identifizieren und mit allen Akkordmustern aller anderen Songs im System vergleichen. Dadurch soll mit Hilfe eines Score-Wertes eine Auskunft darüber gegeben werden, wie groß die Übereinstimmung zweier Songs (im Hinblick auf Akkordmuster) ist.
 
 # Konzeption und Umsetzung der Toolkette
 In der folgenden Abbildung ist die Toolkette der dafür notwendigen Big Data-Infrastruktur skizziert.
