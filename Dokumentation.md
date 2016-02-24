@@ -79,7 +79,7 @@ Transformation, Analytics, Machine Learning
 Spark, Spark ML, HBase, Solr
 
 ### Machine Learning Algorithmus
-Zur Bestimmung der Ähnlichkeit zweier Songs werden N-Gramme zu den jeweiligen Musik-Intervallen gebildet.
+Zur Bestimmung der Ähnlichkeit zweier Songs werden N-Gramme zu den jeweiligen Akkord-Intervallen gebildet.
 N-Gramme zerteilen die Intervalle in einzelne Fragmente.
 Im Rahmen dieses Projektes wurden 3er-Fragmente als geeignete Größe auf Basis stichprobenartiger Intervall-Längen identifiziert. Außerdem beschreibt J. Batke in seiner Dissertation die N-Gramm-Länge von 3 im Melodievergleich als beste Größe. [3]
 
@@ -89,7 +89,21 @@ Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese m
 
 T(a) und T(b) umfasst dabei die jeweilige Menge der 3-Gramme. Der Koeffizient geht von 0 bis 1, wodurch eine Angabe in Prozent sinnvoll ist.
 
-**Beispiel**:
+**Vereinfachtes Beispiel**:
+Song 1: Akkord-Intervall [1,2,3,4,5]
+Song 2: Akkord-Intervall [2,3,4,5,6]
+
+1. 3-Gramme bilden (Song 1)
+[1,2,3], [2,3,4], [3,4,5]
+
+2. 3-Gramme bilden (Song 2)
+[2,3,4], [3,4,5], [4,5,6]
+
+3. Schnittmenge aus 3-Grammen bilden 
+[2,3,4], [3,4,5] = 2 Treffer
+
+4. Dice-Koeffizient bestimmen
+d(a,b) = 2*2 Treffer / 6 = 0,667 (66,7% Übereinstimmung) 
 
 ## Access
 Um auf die Daten zugreifen zu können und nach Übereinstimmungen in Songs zu suchen, wird im Folgenden Apache Solr eingesetzt. Im User Interface wird dem Nutzer die Möglichkeit gegeben, einen Künstler und/oder Song seiner Wahl anzugeben, den er mit anderen populären Songs in Hinblick auf Übereinstimmungen in der Akkordfolge untersuchen möchte. Dabei wird der Nutzer durch eine autocomplete-Funktionalität unterstützt, indem er mindestens zwei Zeichen des Künstlers oder Songs eintippt und daraufhin Vorschläge angezeigft bekommt. Diese Funktionalität hat zwei Vorteile. Zum einen werden dadurch Schreibfehler vermieden, zum anderen werden nur die Künstler/Songs dargestellt, die sich auch im System befinden.
