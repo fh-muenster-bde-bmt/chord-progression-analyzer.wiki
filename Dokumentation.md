@@ -176,6 +176,8 @@ Dafür wurde in den Dateien /etc/profile und /etc/yum.conf jeweils "export http_
 
 Aufgrund einer Portkollision mit Ambari wurde in der Datei /etc/sysconfig/jenkins der Parameter JENKINS_PORT auf "9998" geändert. Danach wurde Jenkins mit dem Konsolen-Befehl "service jenkins start" gestartet.
 
+Nach einem Aufruf des Jenkins im Browser konnte man über "Jenkins verwalten" zu "Plugins verwalten" gelangen. Dort musste in der Lasche "Erweiterte Einstellungen" ebenfalls ein Proxy konfiguriert werden, damit die Plugins "Git plugin" und "GitHub plugin" installiert werden konnten.
+
 Was muss getan werden, damit wir produktiv gehen können?
 
 # Zusammenfassung
