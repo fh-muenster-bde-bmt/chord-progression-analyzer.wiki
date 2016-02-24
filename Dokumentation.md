@@ -81,9 +81,24 @@ Spark, Spark ML, HBase, Solr
 N-Gramm-Algorithmus erläutern
 
 ## Access
-Spring Boot, JQuery, Bootstrap
+Um auf die Daten zugreifen zu können und nach Übereinstimmungen in Songs zu suchen, wird im Folgenden Apache Solr eingesetzt. Im User Interface wird dem Nutzer die Möglichkeit gegeben, einen Künstler und/oder Song seiner Wahl anzugeben, den er mit anderen populären Songs in Hinblick auf Übereinstimmungen in der Akkordfolge untersuchen möchte. Dabei wird der Nutzer durch eine autocomplete-Funktionalität unterstützt, indem er mindestens zwei Zeichen des Künstlers oder Songs eintippt und daraufhin Vorschläge angezeigft bekommt. Diese Funktionalität hat zwei Vorteile. Zum einen werden dadurch Schreibfehler vermieden, zum anderen werden nur die Künstler/Songs dargestellt, die sich auch im System befinden.
 
-**@Tim**: Bitte deine Arbeit dokumentieren! Nimm das was du präsentieren willst und beschreib das hier.
+Es genügt, wenn der Nutzer nur eines der beiden Felder ausfüllt. Sobald er auf Suchen klickt, werden ihm alle Ergebnisse angezeigt, die zum jeweiligen Künstler oder Song gefunden wurden. In der Übersicht hat der Nutzer dann die Möglichkeit eine konkrete Künstler-Song-Kombination auszuwählen, um diese mit anderen populären Songs zu vergleichen.
+
+//tbd Screenshot search
+
+Die auto-complete Funktionalität wurde mit Solr umgesetzt. Solr bietet den Vorteil, dass es über eine Rest API angesprochen werden kann und dadurch eine komfortable Zugriffsmöglichkeit auf den Serverprozess bereitstellt. Für dieses Projekt wurde lediglich ein Core zur Indexierung angelegt, da es für den Umfang an Daten vollkommen ausreichend ist. Solr bietet mit Solr Cloud jedoch die Möglichkeit eine Verteilung auf mehrere Rechner vorzunehmen und dadruch das System skalierbar zu machen. Das ist auch die Grund, warum wir uns gegen Lucene entschieden haben, da es lediglich für eine Maschine ausgelegt ist. Zusammenfassend lässt sich sagen, dass Solr eine Plattform ist, "die – basierend auf Lucene – Eigenschaften wie Caching, ein Index-Schema sowie Replikation hinzufügt und innerhalb eines Webservers bereitstellt. Sie ergänze die Infrastruktur, die man für Lucene in aller Regel früher oder später benötige." (Quelle)
+
+Sobald man einen konkreten Song ausgewählt hat, wird dessen ID an HBase übergeben. HBase liefert daraufhin eine Liste mit den 10 ähnlichsten Songs und ihren Score-Werten zurück. Die Score-Werte wurden im Vorfeld berechnet (vgl. Kapitel XXX) und geben basierend auf dem N-Gram Algorithmus die Übereinstimmung mit dem angegebenen Song in Prozent an.
+
+//tbd Screenshot result
+
+Details zur Umsetzung mit Solr befinden sich auf folgender Wiki-Seite:
+//tbd Link einfügen
+
+
+Quelle:
+http://www.heise.de/developer/artikel/Zum-Potenzial-der-Suchtechniken-Lucene-und-Solr-1214998.html
 
 ## Automation
 Zur Automatisierung der Toolkette wird eine Apache Oozie Datapipeline verwendet. 
