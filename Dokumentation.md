@@ -23,7 +23,7 @@ Es werden zwei unterschiedliche Datenquellen verwendet:
  * https://developer.musicgraph.com/api-docs/v2/tracks
  * https://developer.musicgraph.com/api-docs/v2/track-acoustical-features
 
-Es handelt sich dabei um frei zugängliche APIs, die jedoch mit Beschränkungen versehen sind (max. Anzahl von Anfragen je Zeiteinheit). Die Beschränkungen sind für den Prototypen akzeptabel bzw. können umgangen werden.
+Es handelt sich dabei um frei zugängliche APIs, die jedoch mit Beschränkungen versehen sind (max. Anzahl von Anfragen je Zeiteinheit). Außerdem können bei der Audioscrobbler-API maximal 1000 Songs auf einmal abgefragt werden. Die Beschränkungen sind für den Prototypen akzeptabel bzw. können umgangen werden.
 
 ## Ingest
 In diesem Teil wird Datenaufnahme in das HDFS näher erläutert.
@@ -169,6 +169,8 @@ Was muss getan werden, damit wir produktiv gehen können?
 
 # Zusammenfassung
 Was haben wir erreicht? Was hat nicht so gut geklappt?
+
+MusicGraph-API liefert nicht zu jedem Song Akkordinformationen (unvollständig)
 
 # Ausblick
 Was muss noch gemacht werden?
