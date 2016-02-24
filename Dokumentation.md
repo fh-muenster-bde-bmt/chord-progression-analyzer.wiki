@@ -52,13 +52,13 @@ Auf eine zusätzliche Komprimierung der Daten im HDFS wurde für den Prototyp ve
 ### Datenformat
 Als Datenformat wurde eine JSON-Repräsentation gewählt:
 
-{
-    "title": "__Musiktitel__",
-    "intervals": [ __Integer-Array__ ],
-    "key": "__Grundtonart__",
-    "mode": __Moll oder Dur (Integer)__,
-    "artist": "__Künstler__"
-}
+{  
+    "title": "__Musiktitel__",  
+    "intervals": [ __Integer-Array__ ],  
+    "key": "__Grundtonart__",  
+    "mode": __Moll oder Dur (Integer)__,  
+    "artist": "__Künstler__"  
+}  
 
 
 **Beispiel**:
@@ -72,43 +72,14 @@ JSON ist im Vergleich zu XML ein kompakteres Format und lässt sich mit weniger 
 **@Theresa**: Access Control Regeln und Organisation der Daten für Mandantenfähigkeit erläutern. Evtl. mit in das Kapitel Informationsarchitektur aufnehmen.
 
 ## Processing
-Transformation, Analytics, Machine Learning
+In diesem Abschnitt wird die Datenverarbeitung näher erläutert. Ziel ist es, aus den eingelesenen Daten (siehe Abschnitt Preparation/Ingest/Staging) Übereinstimmungen zwischen den Musik Titel zu ermitteln.
 
-Spark, Spark ML, HBase, Solr
+Details zur Umsetzung befinden sich auf folgender Wiki-Seite:
+https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Processing
 
-### Machine Learning Algorithmus
-Zur Bestimmung der Ähnlichkeit zweier Songs werden N-Gramme zu den jeweiligen Akkord-Intervallen gebildet.
-N-Gramme zerteilen die Intervalle in einzelne Fragmente.
-Im Rahmen dieses Projektes wurden 3er-Fragmente als geeignete Größe auf Basis stichprobenartiger Intervall-Längen identifiziert. Außerdem beschreibt J. Batke in seiner Dissertation die N-Gramm-Länge von 3 im Melodievergleich als beste Größe. [3]
-
-Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese miteinander verglichen und darüber die Schnittmenge ermittelt. Das Ähnlichkeitsmaß ergibt sich aus dem sogenannten Dice-Koeffizient [4]:
-
-[![Dice-Koeffizient](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/DiceFormel.png)]
-(https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/DiceFormel.png)
-
-T(a) und T(b) umfasst dabei die jeweilige Menge der 3-Gramme. Der Koeffizient geht von 0 bis 1, wodurch eine Angabe in Prozent sinnvoll ist.
-
-**Vereinfachtes Beispiel**:
-
-Song 1: Akkord-Intervall [1,2,3,4,5]
-
-Song 2: Akkord-Intervall [2,3,4,5,6]
-
-1. 3-Gramme bilden (Song 1)
-
-[1,2,3], [2,3,4], [3,4,5]
-
-2. 3-Gramme bilden (Song 2)
-
-[2,3,4], [3,4,5], [4,5,6]
-
-3. Schnittmenge aus 3-Grammen bilden 
-
-[2,3,4], [3,4,5] = 2 Treffer
-
-4. Dice-Koeffizient bestimmen
-
-d(a,b) = 2*2 Treffer / 6 = 0,667 (66,7% Übereinstimmung) 
+Zum Einsatz kommen dabei hauptsächlich:
+* Apache Spark: https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Apache-Spark
+* HBase: https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/HBase
 
 ## Access
 Um auf die Daten zugreifen zu können und nach Übereinstimmungen in Songs zu suchen, wird im Folgenden Apache Solr eingesetzt. Im User Interface wird dem Nutzer die Möglichkeit gegeben, einen Künstler und/oder Song seiner Wahl anzugeben, den er mit anderen populären Songs in Hinblick auf Übereinstimmungen in der Akkordfolge untersuchen möchte. Dabei wird der Nutzer durch eine autocomplete-Funktionalität unterstützt, indem er mindestens zwei Zeichen des Künstlers oder Songs eintippt und daraufhin Vorschläge angezeigt bekommt. Diese Funktionalität hat zwei Vorteile: Zum einen werden dadurch Schreibfehler vermieden, zum anderen werden nur die Künstler/Songs dargestellt, die sich auch im System befinden.
