@@ -82,10 +82,12 @@ Spark, Spark ML, HBase, Solr
 Zur Bestimmung der Ähnlichkeit zweier Songs werden N-Gramme zu den jeweiligen Musik-Intervallen gebildet.
 N-Gramme zerteilen die Intervalle in einzelne Fragmente.
 Im Rahmen dieses Projektes wurden 3er-Fragmente als geeignete Größe auf Basis stichprobenartiger Intervall-Längen identifiziert. Außerdem beschreibt J. Batke in seiner Dissertation die N-Gramm-Länge von 3 im Melodievergleich als beste Größe. [3]
-Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese miteinander verglichen und darüber die Schnittmenge ermittelt.
-Das Ähnlichkeitsmaß ergibt sich aus dem sogenannten Dice-Koeffizient:
+
+Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese miteinander verglichen und darüber die Schnittmenge ermittelt. Das Ähnlichkeitsmaß ergibt sich aus dem sogenannten Dice-Koeffizient:
 
 ![Dice-Koeffizient](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/DiceFormel.png)
+
+T(a) und T(b) umfasst dabei die jeweilige Menge der 3-Gramme. Der Koeffizient geht von 0 bis 1, wodurch eine Angabe in Prozent sinnvoll ist.
 
 **Beispiel**:
 
