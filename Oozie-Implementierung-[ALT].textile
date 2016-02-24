@@ -1,28 +1,3 @@
-*Informationsarchitektur*
-Die zu speichernden Daten sollten im HDFS in einer sinnvollen Verzeichnisstruktur angelegt werden.
-Es ist daher in folgende Verzeichnisse unterschieden worden:
-* /incoming
-* /complete
-* /failed
-
-In /incoming wird die XML-Datei mit den aktuellen Charts abgelegt.
-In /complete wird eine JSON-Datei abgelegt, in der sämtliche Lieder mit Akkordreihenfolgen gespeichert sind.
-In /failed wird eine JSON-Datei mit allen Liedern gespeichert, zu denen keine Akkordreihenfolgen ermittelt werden konnten.
-
-Auf eine zusätzliche Komprimierung der Daten im HDFS wurde verzichtet, da das weiter unten beschriebene JSON-Ausgabeformat schon sehr kompakt ist. Eine Komprimierung erfordert zudem eine höhere Rechenleistung.
-
-*Ausgabeformat (JSON)*
-{
-    "title": "__Musiktitel__",
-    "intervals": [ __Integer-Array__ ],
-    "key": "__Grundtonart__",
-    "mode": __Moll oder Dur (Integer)__,
-    "artist": "__Künstler__"
-}
-...
-
-JSON ist im Vergleich zu XML ein kompakteres Format und lässt sich mit weniger Entwicklungsaufwand auslesen und erzeugen. Einzelne XML-Nodes zu adressieren und auszulesen, ist in der Regel aufwendiger.
-
 *Workflow*
 # Es wird erst die XML-Datei mit den Charts von der Last.FM-API geladen.
 # Das XML wird geparst.
@@ -48,7 +23,3 @@ https://groups.google.com/a/cloudera.org/forum/#!topic/hue-user/uebYzi9G0bw
 
 Damit der Workflow zu bestimmten Zeitpunkten automatisiert durchgeführt wird, muss ein Oozie Koordinator zum Workflow erstellt werden. Dieser kann bequem über Hue angelegt werden. Dabei ist insbesondere auf die Wahl der richtigen Zeitzone zu achten.
 
-*Offene Punkte / Ausblick*
-* Der bisherige Workflow verarbeitet die Lieder noch sequentiell
-** Hier wäre es möglich die Charts in einzelne Verarbeitungsblöcke aufzuteilen und von verschiedenen Workern (mehrere Instanzen der Java Action) bearbeiten zu lassen. Anschließend müssten die Einzelergebnisse (JSON) der Worker wieder zusammengeführt werden.
-* TODO: Access Control Regeln und Organisation der Daten für Mandantenfähigkeit erläutern (wer bekommt welche Rechte auf welchen Ordner und was ist dafür zu tun?)
