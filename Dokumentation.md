@@ -81,7 +81,7 @@ Spark, Spark ML, HBase, Solr
 ### Machine Learning Algorithmus
 Zur Bestimmung der Ähnlichkeit zweier Songs werden N-Gramme zu den jeweiligen Musik-Intervallen gebildet.
 N-Gramme zerteilen die Intervalle in einzelne Fragmente.
-Im Rahmen dieses Projektes wurden 3er-Fragmente als geeignete Größe auf Basis stichprobenartiger Intervall-Längen identifiziert. Außerdem wird diese Annahme durch Blabal gestützt. [Quelle, S. xy]
+Im Rahmen dieses Projektes wurden 3er-Fragmente als geeignete Größe auf Basis stichprobenartiger Intervall-Längen identifiziert. Außerdem beschreibt J. Batke die N-Gramm-Länge von 3 im Melodievergleich als beste Größe. [3]
 Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese miteinander verglichen und darüber die Schnittmenge ermittelt.
 Das Ähnlichkeitsmaß ergibt sich aus dem sogenannten Dice-Koeffizient:
 %Formel%
@@ -218,3 +218,5 @@ Was muss noch gemacht werden?
 [1] http://oozie.apache.org/
 
 [2] http://www.heise.de/developer/artikel/Zum-Potenzial-der-Suchtechniken-Lucene-und-Solr-1214998.html
+
+[3] J. Batke, Untersuchung von Melodiesuchsystemen sowie von Verfahren zu ihrer Funktionsprüfung (Dissertation), Berlin 2006, CUVILLIER VERLAG, S. 168
