@@ -1,3 +1,6 @@
+## Allgemeines
+Es wird eine HDP Sandbox in der Version 2.3.1 verwendet.
+
 ## Zugriff
 
 ### VM-User (SSH)
