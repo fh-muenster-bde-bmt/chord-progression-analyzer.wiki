@@ -40,7 +40,7 @@ In der verwendeten Hadoop-Distribution HDP 2.3.1 liegt Apache Spark allerding nu
 	- 	mapred-site.xml
 	- 	topology_script.py
 
-- Im SPARK_HOME/conf Ordner die Datei java-opts anlegen und die ebntsprechende HDP Version eintragen:  
+- Im SPARK_HOME/conf Ordner die Datei java-opts anlegen und die entsprechende HDP Version eintragen  
 		```-Dhdp.version=2.3.0.0-2557```
 	- Die -Dhdp.version des Cluster kann mit folgendem Befehl herausgefunden werden  
 			```hdp-select status hadoop-client```
