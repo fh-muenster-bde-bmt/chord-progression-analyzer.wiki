@@ -235,7 +235,3 @@ Um einen Netzwerkoverhead zu vermeiden kann es sinnvoll sein die zu speichernden
 [1] http://oozie.apache.org/
 
 [2] http://www.heise.de/developer/artikel/Zum-Potenzial-der-Suchtechniken-Lucene-und-Solr-1214998.html
-
-[3] J. Batke, Untersuchung von Melodiesuchsystemen sowie von Verfahren zu ihrer Funktionsprüfung (Dissertation), Berlin 2006, CUVILLIER VERLAG, S. 168
-
-[4] A. Dengel, Semantische Technologien: Grundlagen. Konzepte. Anwendungen., Spektrum Akademischer Verlag Heidelberg 2012, S. 144, https://books.google.de/books?id=n6cuBAAAQBAJ&pg=PA144&dq=Dice-Koeffizient+N-Gramm&hl=de&sa=X&ved=0ahUKEwiLnPCNzJDLAhUEHg8KHWgdAHkQ6AEIHzAA#v=onepage&q=Dice-Koeffizient%20N-Gramm&f=false
