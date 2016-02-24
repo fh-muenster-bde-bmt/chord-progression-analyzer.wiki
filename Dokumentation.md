@@ -69,7 +69,25 @@ Jeder Datensatz wird in dem oben definierten Format hintereinander in einer Date
 
 JSON ist im Vergleich zu XML ein kompakteres Format und lässt sich mit weniger Entwicklungsaufwand auslesen und erzeugen. Einzelne XML-Nodes zu adressieren und auszulesen, ist in der Regel aufwendiger.
 
-**@Theresa**: Access Control Regeln und Organisation der Daten für Mandantenfähigkeit erläutern. Evtl. mit in das Kapitel Informationsarchitektur aufnehmen.
+### Mandantenfähigkeit 
+Die Mandantenfähigkeit wurde in diesem Projekt nicht umgesetzt. Dieser Abschnitt dient der Diskussion verschiedener
+Lösungsansätze zu dieser Problemstellung.
+Die Mandantenfähigkeit des Systems wird wie folgt aufgefasst:  
+Mandanten teilen sich sowohl das gleiche physische Datenschema. Dies hat zur Folge, dass die Mandanten auf
+den identischen Strukturen arbeiten, allerdings auf unterschiedliche physische Daten, also die Informationen in den Tabellen, zugreifen müssen. Dies impliziert, dass sichergestellt werden muss, dass ein Mandant nur auf die zu ihm
+gehörigen Daten zugreifen kann und nicht auch auf die Daten anderer Mandanten.
+
+**Mandantenfähigkeit auf Anwendungs-Ebene**  
+Auf dieser Ebene erfolgt die Zugriffssteuerung durch das Frontend-System. Hierzu muss es die Möglichkeit geben Berechtigungen für die Nutzer des Systems festzulegen und zu verwalten. Dementsprechend wird ein Konzept zur
+Einschränkung der Datenabfrage in der Anwendung benötigt. Dies kann z. B. durch eine Filterbedingung bei der Abfrage von Daten geschehen. Dafür muss in den entsprechenden Tabellen eine zusätzliche Spalte existieren, welche einen Datensatz einem Mandanten zuordnet.
+
+**Mandantenfähigkeit auf Daten-Ebene**  
+Da in diesem Projekt ein Hadoop Cluster zum Einsatz kommt, gäbe es die Möglichkeit HDFS-Berechtigungen für Lese- sowie Schreibzugriffe für Benutzer und Gruppen festzulegen. Alternativ wäre auch der Einsatz eines
+komponentenübergreifenden Security Frameworks für die Hadoop-Plattform wie _Apache Ranger_ denkbar. Sowie die Nutzung von z.B. Apache Knox. Apache Knox ist ein REST API Gateway für die Interaktion mit Hadoop Clustern. Es dient als Single Access Point für alle REST Interaktionen der Nutzer des Clusters.
+Ein weiterer valider Ansatz wäre die Aufteilung der Mandanten in unabhängige bzw. eigenständige Tabellen. Dadurch wäre eine explizite Trennung der Mandanten gegeben. Allerdings hat dies den Nachteil, dass Daten, welche für alle Mandaten identisch sind, mehrfach vorgehalten werden müssten. 
+
+**Mandantenfähigkeit auf Infrastruktur-Ebene**  
+Die Blockverteilung der HDFS-Dateien auf die einzelnen DataNodes kann durch eine eigene Block Placement Policy beeinflusst werden. Dadurch können die Daten eines Mandanten auf eine unabhängige Gruppe von DataNodes verteilt werden. Allerding ist eine solche Lösung schlecht wartbar.
 
 ## Processing
 In diesem Abschnitt wird die Datenverarbeitung näher erläutert. Ziel ist es, aus den eingelesenen Daten (siehe Abschnitt Preparation/Ingest/Staging) Übereinstimmungen zwischen den Musik Titel zu ermitteln.
