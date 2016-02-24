@@ -90,19 +90,25 @@ Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese m
 T(a) und T(b) umfasst dabei die jeweilige Menge der 3-Gramme. Der Koeffizient geht von 0 bis 1, wodurch eine Angabe in Prozent sinnvoll ist.
 
 **Vereinfachtes Beispiel**:
+
 Song 1: Akkord-Intervall [1,2,3,4,5]
+
 Song 2: Akkord-Intervall [2,3,4,5,6]
 
 1. 3-Gramme bilden (Song 1)
+
 [1,2,3], [2,3,4], [3,4,5]
 
 2. 3-Gramme bilden (Song 2)
+
 [2,3,4], [3,4,5], [4,5,6]
 
 3. Schnittmenge aus 3-Grammen bilden 
+
 [2,3,4], [3,4,5] = 2 Treffer
 
 4. Dice-Koeffizient bestimmen
+
 d(a,b) = 2*2 Treffer / 6 = 0,667 (66,7% Übereinstimmung) 
 
 ## Access
