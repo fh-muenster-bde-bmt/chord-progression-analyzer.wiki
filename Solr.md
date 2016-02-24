@@ -95,19 +95,13 @@ Folgende Befehle in der Konsole ausführen:
 
 
 ##Daten indexieren
-Zum indexieren wird eine csv-Datei mit folgenden Muster ausgewählt:
+Das Erzeugen der zu indexierenden Datei erfolgt im Spark Data Processor:
 
+//tbd Link einfügen
 
-Verzeichnis: z.B. /opt/lucidworks-hdpsearch/solr/example/exampledocs
-Befehl:
-java -Dtype=text/csv -Durl=http://localhost:8983/solr/bde/update -jar post.jar  songs.csv
+Die Daten werden mit Hilfe des Oozie Workflows indexiert:
 
-Erläuterung:
-
--Dtype: Typ der Datei
-
--Durl: URL des Cores
-
+//tbd Link einfügen
 
 ##Solr Web UI
 
