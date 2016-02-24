@@ -136,5 +136,7 @@ Abschließend lässt sich das Erbenis unter folgendes URL anschauen:
 
 ##Quellen##
 [http://projects.spring.io/spring-data-solr/](http://)
+
 [http://examples.javacodegeeks.com/enterprise-java/apache-solr/solr-autocomplete-example/](http://)
+
 [http://www.petrikainulainen.net/spring-data-solr-tutorial/](http://)
