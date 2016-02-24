@@ -87,7 +87,7 @@ Es genügt, wenn der Nutzer nur eines der beiden Felder ausfüllt. Sobald er auf
 
 //tbd Screenshot search
 
-Die auto-complete Funktionalität wurde mit Solr umgesetzt. Solr bietet den Vorteil, dass es über eine Rest API angesprochen werden kann und dadurch eine komfortable Zugriffsmöglichkeit auf den Serverprozess bereitstellt. Für dieses Projekt wurde lediglich ein Core zur Indexierung angelegt, da es für den Umfang an Daten vollkommen ausreichend ist. Solr bietet mit Solr Cloud jedoch die Möglichkeit eine Verteilung auf mehrere Rechner vorzunehmen und dadruch das System skalierbar zu machen. Das ist auch die Grund, warum wir uns gegen Lucene entschieden haben, da es lediglich für eine Maschine ausgelegt ist. Zusammenfassend lässt sich sagen, dass Solr eine Plattform ist, "die – basierend auf Lucene – Eigenschaften wie Caching, ein Index-Schema sowie Replikation hinzufügt und innerhalb eines Webservers bereitstellt. Sie ergänze die Infrastruktur, die man für Lucene in aller Regel früher oder später benötige." (Quelle)
+Die auto-complete Funktionalität wurde mit Solr umgesetzt. Solr bietet den Vorteil, dass es über eine Rest API angesprochen werden kann und dadurch eine komfortable Zugriffsmöglichkeit auf den Serverprozess bereitstellt. Für dieses Projekt wurde lediglich ein Core zur Indexierung angelegt, da es für den Umfang an Daten vollkommen ausreichend ist. Solr bietet mit Solr Cloud jedoch die Möglichkeit eine Verteilung auf mehrere Rechner vorzunehmen und dadruch das System skalierbar zu machen. Das ist auch die Grund, warum wir uns gegen Lucene entschieden haben, da es lediglich für eine Maschine ausgelegt ist. Zusammenfassend lässt sich sagen, dass Solr eine Plattform ist, "die – basierend auf Lucene – Eigenschaften wie Caching, ein Index-Schema sowie Replikation hinzufügt und innerhalb eines Webservers bereitstellt. Sie ergänze die Infrastruktur, die man für Lucene in aller Regel früher oder später benötige." [2]
 
 Sobald man einen konkreten Song ausgewählt hat, wird dessen ID an HBase übergeben. HBase liefert daraufhin eine Liste mit den 10 ähnlichsten Songs und ihren Score-Werten zurück. Die Score-Werte wurden im Vorfeld berechnet (vgl. Kapitel XXX) und geben basierend auf dem N-Gram Algorithmus die Übereinstimmung mit dem angegebenen Song in Prozent an.
 
@@ -95,10 +95,6 @@ Sobald man einen konkreten Song ausgewählt hat, wird dessen ID an HBase überge
 
 Details zur Umsetzung mit Solr befinden sich auf folgender Wiki-Seite:
 //tbd Link einfügen
-
-
-Quelle:
-http://www.heise.de/developer/artikel/Zum-Potenzial-der-Suchtechniken-Lucene-und-Solr-1214998.html
 
 ## Automation
 Zur Automatisierung der Toolkette wird eine Apache Oozie Datapipeline verwendet. 
@@ -211,3 +207,5 @@ Was muss noch gemacht werden?
 
 # Quellen
 [1] http://oozie.apache.org/
+
+[2] http://www.heise.de/developer/artikel/Zum-Potenzial-der-Suchtechniken-Lucene-und-Solr-1214998.html
