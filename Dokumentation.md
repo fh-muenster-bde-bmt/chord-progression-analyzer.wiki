@@ -71,8 +71,6 @@ JSON ist im Vergleich zu XML ein kompakteres Format und lässt sich mit weniger 
 
 **@Theresa**: Access Control Regeln und Organisation der Daten für Mandantenfähigkeit erläutern. Evtl. mit in das Kapitel Informationsarchitektur aufnehmen.
 
-**Regeln für Retention/Lifecycle/Data Management erläutern. ?????? (Gibt 10 Punkte)**
-
 ## Processing
 Transformation, Analytics, Machine Learning
 
