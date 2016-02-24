@@ -230,9 +230,10 @@ Im nächsten Schritt wurde ein Jenkins-Job für ein Maven Projekt angelegt und a
 Eine Ausführung des Jobs lieferte einen Connection Timeout.
 
 # Zusammenfassung
-Was haben wir erreicht? Was hat nicht so gut geklappt?
+Es konnte innerhalb des Projektes eine vollständige Big Data-Toolkette für die Verarbeitung und Auswertung von Akkordstufenschritten geschaffen und demonstriert werden. 
 
-Schwierigkeiten und Herausforderungen im Zusammenhang mit Big Data?
+Während der Umsetzung traten einige Herausforderungen auf, die eine nähere Erläuterung erfordern. Zum Beispiel konnten die MusicGraph-APIs zu Songs teilweise keine Akkordinformationen liefern, sodass nicht alle Lieder aus den Charts abgedeckt sind. HBase ist während der Laufzeit vereinzelt in nicht nachstellbaren Konstellationen abgestürzt. Oozie erkannte nicht die inhaltliche Vollständigkeit der Workflow-Bearbeitung. Der Workflow kann z.B. erfolgreich durchlaufen und trotzdem sind einzelne Schritte nicht korrekt verarbeitet worden. 
+
 Was passiert, wenn das System skaliert?
 
 Herausforderungen:
