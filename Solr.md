@@ -1,11 +1,9 @@
-# Solr
-
-
 ##Hinweise
-Es wird HDP 2.3 verwendet
-Spring Boot
-Solr 5.2.1
-Java JDK
+* HDP 2.3.1
+* Spring Tool Suite
+* Spring Boot
+* Solr 5.2.1
+* Java JDK
 
 
 ##Solr Core anlegen
