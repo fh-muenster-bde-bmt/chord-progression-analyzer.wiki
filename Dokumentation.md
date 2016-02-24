@@ -83,7 +83,8 @@ Im Rahmen dieses Projektes wurden 3er-Fragmente als geeignete Größe auf Basis 
 
 Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese miteinander verglichen und darüber die Schnittmenge ermittelt. Das Ähnlichkeitsmaß ergibt sich aus dem sogenannten Dice-Koeffizient [4]:
 
-![Dice-Koeffizient](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/DiceFormel.png)
+[![Dice-Koeffizient](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/DiceFormel.png)]
+(https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/DiceFormel.png)
 
 T(a) und T(b) umfasst dabei die jeweilige Menge der 3-Gramme. Der Koeffizient geht von 0 bis 1, wodurch eine Angabe in Prozent sinnvoll ist.
 
@@ -114,13 +115,15 @@ Um auf die Daten zugreifen zu können und nach Übereinstimmungen in Songs zu su
 
 Es genügt, wenn der Nutzer nur eines der beiden Felder ausfüllt. Sobald er auf Suchen klickt, werden ihm alle Ergebnisse angezeigt, die zum jeweiligen Künstler oder Song gefunden wurden. In der Übersicht hat der Nutzer dann die Möglichkeit eine konkrete Künstler-Song-Kombination auszuwählen, um diese mit anderen populären Songs zu vergleichen.
 
-![Chord Search](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/screenshot%20search.JPG)
+[![Chord Search](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/screenshot%20search.JPG)]
+(https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/screenshot%20search.JPG)
 
 Die autocomplete-Funktionalität wurde mit Solr umgesetzt. Solr bietet den Vorteil, dass es über eine REST-API angesprochen und dadurch aufgrund der losen Kopplung in unterschiedlichen Kontexten verwendet werden kann. Für dieses Projekt wurde lediglich ein Core zur Indexierung angelegt, da es für den Umfang der Testdaten vollkommen ausreichend ist. Solr bietet mit Solr Cloud jedoch die Möglichkeit eine Verteilung auf mehrere Rechner vorzunehmen und dadurch das System skalierbar zu machen. Das ist auch die Grund, warum wir uns gegen Lucene entschieden haben, da es lediglich für eine Maschine ausgelegt ist. Zusammenfassend lässt sich sagen, dass Solr eine Plattform ist, "die – basierend auf Lucene – Eigenschaften wie Caching, ein Index-Schema sowie Replikation hinzufügt und innerhalb eines Webservers bereitstellt. Sie ergänze die Infrastruktur, die man für Lucene in aller Regel früher oder später benötige." [2]
 
 Sobald man einen konkreten Song ausgewählt hat, wird dessen ID an HBase übergeben. HBase liefert daraufhin eine Liste mit den 10 ähnlichsten Songs und ihren Score-Werten zurück. Die Score-Werte wurden im Vorfeld berechnet (vgl. Kapitel [Machine Learning Algorithmus](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Dokumentation#machine-learning-algorithmus)) und geben basierend auf dem N-Gramm-Algorithmus die Übereinstimmung mit dem angegebenen Song in Prozent an.
 
-![Ergebnisse](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/screenshot%20result.JPG)
+[![Ergebnisse](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/screenshot%20result.JPG)]
+(https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/screenshot%20result.JPG)
 
 Details zur Umsetzung mit Solr befinden sich auf folgender Wiki-Seite:
 
@@ -136,7 +139,8 @@ Im ersten Schritt wird die Workflow Übersicht in Hue (http://10.60.67.3:8000/oo
 
 Danach öffnet sich der Workflow Editor. Dort können per Drag&Drop verschiedene Jobs in den Workflow eingebunden und konfiguriert werden. Für das Projekt wurden hauptsächlich Shell- und Java-Jobs verwendet.
 
-![Workflow](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/Workflow.png)
+[![Workflow](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/Workflow.png)]
+(https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/Workflow.png)
 
 In der Abbildung ist der Workflow grob ersichtlich. Zuerst wird eine XML-Datei mit den Charts von Audioscrobbler eingelesen und im HDFS gespeichert. Danach werden für jeden Song zusätzlich Akkordinformationen ermittelt und als JSON-Datei im HDFS persistiert. Im Anschluss daran liest der Spark Data Processor die Daten ein und speichert sie in HBase sowie als CSV-Datei für Solr. Die beiden letzten Schritte werden parallel abgearbeitet. Einmal wird aus der vormals erzeugten CSV-Datei der Solr Index aktualisiert. Ansonsten wird für die Songs der N-Gramm-Algorithmus ausgeführt und die Ähnlichkeitswerte berechnet sowie gespeichert. 
  
@@ -197,7 +201,8 @@ Neben der Zeitzone kann dort eingestellt werden, zu welcher Uhrzeit der Workflow
 Im Anschluss die restlichen Einstellungen bestätigen und den Coordinator speichern.
 Per Klick auf "Submit" wird der Coordinator aktiviert.
 
-![Workflow erfolgreich ausgeführt](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/WorkflowSuccessful.png)
+[![Workflow erfolgreich ausgeführt](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/WorkflowSuccessful.png)]
+(https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/WorkflowSuccessful.png)
 
 Die Ausführung des Workflows konnte insgesamt erfolgreich durchlaufen werden (vgl. Abbildung oben).
 
