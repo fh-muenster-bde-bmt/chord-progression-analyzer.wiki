@@ -86,7 +86,9 @@ Spring Boot, JQuery, Bootstrap
 **@Tim**: Bitte deine Arbeit dokumentieren! Nimm das was du präsentieren willst und beschreib das hier.
 
 ## Automation
-Oozie
+Zur Automatisierung der Toolkette wird eine Apache Oozie Datapipeline verwendet. 
+Oozie ist ein zeit- und ereignisgesteuertes Workflow-Management-System, welches sehr gut in den Apache Hadoop Stack integrierbar ist. Es unterstützt eine Vielzahl von Hadoop Jobs, aber auch systemspezifische Jobs (wie z.B. Shell und Java-Ausführung). Außerdem ist es ein skalierbares, zuverlässiges und erweiterbares System. Alternativen sind Azkaban und Luigi.
+ 
 Wie sieht der Workflow aus? Warum Oozie? Vor- und Nachteile.
 
 ## Production
