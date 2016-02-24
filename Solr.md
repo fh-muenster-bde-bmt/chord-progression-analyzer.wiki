@@ -107,6 +107,7 @@ Der Zugriff auf Solr erfolgt über folgende URL:
 [localhost:8983/solr](http://)
 
 Der Index lässt sich wie folgt durchsuchen (z.B. nach Künstler):
+
 [localhost:8983/solr/bde/select?q=artist:“*“](http://)
 
 
