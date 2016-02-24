@@ -83,7 +83,7 @@ Zur Bestimmung der Ähnlichkeit zweier Songs werden N-Gramme zu den jeweiligen M
 N-Gramme zerteilen die Intervalle in einzelne Fragmente.
 Im Rahmen dieses Projektes wurden 3er-Fragmente als geeignete Größe auf Basis stichprobenartiger Intervall-Längen identifiziert. Außerdem beschreibt J. Batke in seiner Dissertation die N-Gramm-Länge von 3 im Melodievergleich als beste Größe. [3]
 
-Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese miteinander verglichen und darüber die Schnittmenge ermittelt. Das Ähnlichkeitsmaß ergibt sich aus dem sogenannten Dice-Koeffizient:
+Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese miteinander verglichen und darüber die Schnittmenge ermittelt. Das Ähnlichkeitsmaß ergibt sich aus dem sogenannten Dice-Koeffizient [4]:
 
 ![Dice-Koeffizient](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/DiceFormel.png)
 
@@ -223,3 +223,5 @@ Was muss noch gemacht werden?
 [2] http://www.heise.de/developer/artikel/Zum-Potenzial-der-Suchtechniken-Lucene-und-Solr-1214998.html
 
 [3] J. Batke, Untersuchung von Melodiesuchsystemen sowie von Verfahren zu ihrer Funktionsprüfung (Dissertation), Berlin 2006, CUVILLIER VERLAG, S. 168
+
+[4] A. Dengel, Semantische Technologien: Grundlagen. Konzepte. Anwendungen., Spektrum Akademischer Verlag Heidelberg 2012, S. 144, https://books.google.de/books?id=n6cuBAAAQBAJ&pg=PA144&dq=Dice-Koeffizient+N-Gramm&hl=de&sa=X&ved=0ahUKEwiLnPCNzJDLAhUEHg8KHWgdAHkQ6AEIHzAA#v=onepage&q=Dice-Koeffizient%20N-Gramm&f=false
