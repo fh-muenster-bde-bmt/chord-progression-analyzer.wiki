@@ -171,6 +171,9 @@ Die Installation des Jenkins wurde nach folgender Anleitung durchgeführt:
 
 http://pkg.jenkins-ci.org/redhat/
 
+Bei der Ausführung von yum gab es einen Connection Timeout, sodass dafür ein Proxy konfiguriert werden musste.
+Dafür wurde in den Dateien /etc/profile und /etc/yum.conf jeweils "export http_proxy=..." und "export no_proxy=..." gesetzt. Nach einem Neustart der Shell konnte der Befehl danach ausgeführt werden.
+
 Aufgrund einer Portkollision mit Ambari wurde in der Datei /etc/sysconfig/jenkins der Parameter JENKINS_PORT auf "9998" geändert. Danach wurde Jenkins mit dem Konsolen-Befehl "service jenkins start" gestartet.
 
 Was muss getan werden, damit wir produktiv gehen können?
