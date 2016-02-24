@@ -176,10 +176,11 @@ Per Klick auf "Submit" wird der Coordinator aktiviert.
 Die Ausführung des Workflows konnte insgesamt erfolgreich durchlaufen werden (vgl. Abbildung oben).
 
 ## Production
-### Big Data Distribution
-Beschreibung von Cluster-Umgebung
-
-Was nutzen wir? Warum nutzen wir das? Vor- und Nachteile
+### Hadoop Distribution
+Für das Hadoop-Cluster wurde HDP 2.3.1 von Hortonworks als Distribution gewählt. Ähnlich wie Cloudera CDH liefert HDP alle relevanten Hadoop-Komponenten bereits Out-Of-The-Box mit. Ein Unterschied ist ein anderes Cluster Management Werkzeug namens Ambari, welches eine komfortable Steuerung des Clusters über eine Weboberfläche ermöglicht. Der Cloudera Manager erwies sich auf virtuellen Maschinen als zu ressourcenintensiv.
+Ambari konnte dagegen problemlos parallel zum Hadoop Ökosystem betrieben werden.
+Eine weitere Motivation für den Einsatz von HDP war die Erprobung einer Alternative zu Cloudera CDH.
+HDP erwies sich im Projekt als geeignet. Eine gute Dokumentation, eine verbreitete Community und eine einfache Bedienung erleichterten den Einstieg.
 
 ### Continuous Integration
 Es ist im Rahmen des Projekts die Continuous Integration Plattform Jenkins aufgesetzt worden. Ebenso ist ein Git Plugin dafür installiert und konfiguriert worden. Die Builds konnten jedoch nicht erfolgreich durchgeführt werden, da der Jenkins keine Verbindung zu Github herstellen konnte (Connection Timeout). 
@@ -199,7 +200,6 @@ Nach einem Aufruf des Jenkins im Browser konnte man über "Jenkins verwalten" zu
 Im nächsten Schritt wurde ein Jenkins-Job für ein Maven Projekt angelegt und auf das Repository "git@github.com:fh-muenster-bde-bmt/chord-progression-analyzer.git" verwiesen. Ebenso wurde ein SSH-Public-Key auf der Maschine erzeugt, welcher auf GitHub in den Settings hinzugefügt wurde.
 
 Eine Ausführung des Jobs lieferte einen Connection Timeout.
-
 
 # Zusammenfassung
 Was haben wir erreicht? Was hat nicht so gut geklappt?
