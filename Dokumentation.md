@@ -78,7 +78,8 @@ Transformation, Analytics, Machine Learning
 
 Spark, Spark ML, HBase, Solr
 
-N-Gramm-Algorithmus erläutern
+### Machine Learning Algorithmus
+Zur Bestimmung der Ähnlichkeit zweier Songs werden N-Gramme der Musik-Intervalle 
 
 ## Access
 Um auf die Daten zugreifen zu können und nach Übereinstimmungen in Songs zu suchen, wird im Folgenden Apache Solr eingesetzt. Im User Interface wird dem Nutzer die Möglichkeit gegeben, einen Künstler und/oder Song seiner Wahl anzugeben, den er mit anderen populären Songs in Hinblick auf Übereinstimmungen in der Akkordfolge untersuchen möchte. Dabei wird der Nutzer durch eine autocomplete-Funktionalität unterstützt, indem er mindestens zwei Zeichen des Künstlers oder Songs eintippt und daraufhin Vorschläge angezeigft bekommt. Diese Funktionalität hat zwei Vorteile. Zum einen werden dadurch Schreibfehler vermieden, zum anderen werden nur die Künstler/Songs dargestellt, die sich auch im System befinden.
@@ -94,7 +95,7 @@ Sobald man einen konkreten Song ausgewählt hat, wird dessen ID an HBase überge
 //tbd Screenshot result
 
 Details zur Umsetzung mit Solr befinden sich auf folgender Wiki-Seite:
-//tbd Link einfügen
+https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Solr
 
 ## Automation
 Zur Automatisierung der Toolkette wird eine Apache Oozie Datapipeline verwendet. 
