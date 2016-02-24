@@ -135,6 +135,7 @@ Shell Action
 > Files: 
 
 > "%Verweis auf Hue-Workspace%/solrIndexGenerator.sh"
+
 > "/tmp/songData/solr.csv"
 
 Shell Action
