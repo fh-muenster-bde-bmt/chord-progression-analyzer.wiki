@@ -165,6 +165,13 @@ Beschreibung von Cluster-Umgebung
 
 Was nutzen wir? Warum nutzen wir das? Vor- und Nachteile
 
+Es ist im Rahmen des Projekts die Continuous Integration Plattform Jenkins aufgesetzt worden. Ebenso ist ein Git Plugin dafür installiert und konfiguriert worden. Die Builds konnten jedoch nicht erfolgreich durchgeführt werden, da der Jenkins keine Verbindung zu Github herstellen konnte (Connection Timeout). 
+
+Die Installation des Jenkins wurde nach folgender Anleitung durchgeführt:
+http://pkg.jenkins-ci.org/redhat/
+
+Aufgrund einer Portkollision mit Ambari musste in der Datei /etc/sysconfig/jenkins ...
+
 Was muss getan werden, damit wir produktiv gehen können?
 
 # Zusammenfassung
