@@ -92,7 +92,7 @@ Ein weiterer valider Ansatz wäre die Aufteilung der Mandanten in unabhängige b
 Die Blockverteilung der HDFS-Dateien auf die einzelnen DataNodes kann durch eine eigene Block Placement Policy beeinflusst werden. Dadurch können die Daten eines Mandanten auf eine unabhängige Gruppe von DataNodes verteilt werden. Allerding ist eine solche Lösung schlecht wartbar.
 
 ## Processing
-In diesem Abschnitt wird die Datenverarbeitung näher erläutert. Ziel ist es, aus den eingelesenen Daten (siehe Abschnitt Preparation/Ingest/Staging) Übereinstimmungen zwischen den Musik Titel zu ermitteln.
+In diesem Abschnitt wird die Datenverarbeitung näher erläutert. Ziel ist es, aus den eingelesenen Daten (siehe Abschnitt Preparation/Ingest/Staging) Übereinstimmungen zwischen den Musik Titeln zu ermitteln.
 
 Details zur Umsetzung befinden sich auf folgender Wiki-Seite:  
 https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Processing
