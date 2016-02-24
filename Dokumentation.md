@@ -95,6 +95,12 @@ Im ersten Schritt wird die Workflow Übersicht in Hue (http://10.60.67.3:8000/oo
 
 Danach öffnet sich der Workflow Editor. Dort können per Drag&Drop verschiedene Jobs in den Workflow eingebunden und konfiguriert werden. Für das Projekt wurden hauptsächlich Shell- und Java-Jobs verwendet.
 
+[Bild]
+
+In der Abbildung ist der Workflow grob ersichtlich. Zuerst wird eine XML-Datei mit den Charts von Audioscrobbler eingelesen und im HDFS gespeichert. Danach werden für jeden Song Akkordinformationen ermittelt und als JSON-Datei im HDFS persistiert. Im Anschluss daran liest der Spark Data Processor die Daten ein und speichert sie in HBase sowie als CSV-Datei für Solr. Die beiden letzten Schritte werden parallel abgearbeitet. Einmal wird aus der vormals erzeugten CSV-Datei der Solr Index aktualisiert. Ansonsten wird für die Songs der N-Gramm-Algorithmus ausgeführt und die Ähnlichkeitswerte berechnet sowie gespeichert. 
+ 
+Für jeden einzelnen Job gibt es eine Bearbeitungsansicht, wo spezifische Einstellungen dafür hinterlegt werden können (z.B. Name, Speicherort, etc.).
+
 ## Production
 Beschreibung von Cluster-Umgebung
 
