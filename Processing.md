@@ -124,9 +124,9 @@ Mittels Apache Spark ML (Machine Learning) wurde der folgende Algorithmus umgese
 
 Zur Bestimmung der Ähnlichkeit zweier Songs werden N-Gramme zu den jeweiligen Akkord-Intervallen gebildet.
 N-Gramme zerteilen die Intervalle in einzelne Fragmente.
-Im Rahmen dieses Projektes wurden 3er-Fragmente als geeignete Größe auf Basis stichprobenartiger Intervall-Längen identifiziert. Außerdem beschreibt J. Batke in seiner Dissertation die N-Gramm-Länge von 3 im Melodievergleich als beste Größe. [3]
+Im Rahmen dieses Projektes wurden 3er-Fragmente als geeignete Größe auf Basis stichprobenartiger Intervall-Längen identifiziert. Außerdem beschreibt J. Batke in seiner Dissertation die N-Gramm-Länge von 3 im Melodievergleich als beste Größe. [1]
 
-Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese miteinander verglichen und darüber die Schnittmenge ermittelt. Das Ähnlichkeitsmaß ergibt sich aus dem sogenannten Dice-Koeffizient [4]:
+Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese miteinander verglichen und darüber die Schnittmenge ermittelt. Das Ähnlichkeitsmaß ergibt sich aus dem sogenannten Dice-Koeffizient [2]:
 
 [![Dice-Koeffizient](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/DiceFormel.png)]
 (https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/DiceFormel.png)
@@ -197,3 +197,8 @@ Als RowKey wird ebenfalls ein MD5 Hashkey, geblidet aus den MD5-Keys der beiden 
 ```
 
 **Hinweis:** Es wurden bewusst Redundanzen zur Tabelle _songData_ (siehe Transformation) in Kauf genommen, damit manuell keine JOINs etc. umgesetzt werden mussten. Ferner wurden die Daten denormalisiert abgespeichert (gilt gleichermaßen für die Tabelle songData). Durch diese beiden Maßnahmen kann der Lesezugirff auf die Daten schneller erfolgen, was zu einer besseren Performance führt.
+
+#Quellen
+[1] J. Batke, Untersuchung von Melodiesuchsystemen sowie von Verfahren zu ihrer Funktionsprüfung (Dissertation), Berlin 2006, CUVILLIER VERLAG, S. 168
+
+[2] A. Dengel, Semantische Technologien: Grundlagen. Konzepte. Anwendungen., Spektrum Akademischer Verlag Heidelberg 2012, S. 144, https://books.google.de/books?id=n6cuBAAAQBAJ&pg=PA144&dq=Dice-Koeffizient+N-Gramm&hl=de&sa=X&ved=0ahUKEwiLnPCNzJDLAhUEHg8KHWgdAHkQ6AEIHzAA#v=onepage&q=Dice-Koeffizient%20N-Gramm&f=false
