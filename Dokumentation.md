@@ -124,26 +124,26 @@ Shell Action
 
 > Shell command: "%Verweis auf Hue-Workspace%/sparkDataProcessor.sh"
 
-> Files: "<Verweis auf Hue-Workspace>/sparkDataProcessor.sh"
+> Files: "%Verweis auf Hue-Workspace%/sparkDataProcessor.sh"
 
 Shell Action
 
 > Name: "Solr_Index_generieren"
 
-> Shell Command: "<Verweis auf Hue-Workspace>/solrIndexGenerator.sh"
+> Shell Command: "%Verweis auf Hue-Workspace%/solrIndexGenerator.sh"
 
 > Files: 
 
-> "<Verweis auf Hue-Workspace>/solrIndexGenerator.sh"
+> "%Verweis auf Hue-Workspace%/solrIndexGenerator.sh"
 > "/tmp/songData/solr.csv"
 
 Shell Action
 
 > Name: "Spark_Pattern_Detector"
 
-> Shell Command: "<Verweis auf Hue-Workspace>/sparkPatternDetector.sh"
+> Shell Command: "%Verweis auf Hue-Workspace%/sparkPatternDetector.sh"
 
-> Files: "<Verweis auf Hue-Workspace>/sparkPatternDetector.sh"
+> Files: "%Verweis auf Hue-Workspace%/sparkPatternDetector.sh"
 
 Der Hue-Workspace für den Workflow kann über das Ordner-Symbol im Workflow Editor erreicht werden. Die einzelnen hochzuladenden Shell-Skripte und JAR-Dateien werden im Repository hinterlegt.
 
