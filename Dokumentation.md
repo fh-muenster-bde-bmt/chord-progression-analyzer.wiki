@@ -95,6 +95,7 @@ Sobald man einen konkreten Song ausgewählt hat, wird dessen ID an HBase überge
 //tbd Screenshot result
 
 Details zur Umsetzung mit Solr befinden sich auf folgender Wiki-Seite:
+
 https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/wiki/Solr
 
 ## Automation
