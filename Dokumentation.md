@@ -79,7 +79,14 @@ Transformation, Analytics, Machine Learning
 Spark, Spark ML, HBase, Solr
 
 ### Machine Learning Algorithmus
-Zur Bestimmung der Ähnlichkeit zweier Songs werden N-Gramme der Musik-Intervalle 
+Zur Bestimmung der Ähnlichkeit zweier Songs werden N-Gramme zu den jeweiligen Musik-Intervallen gebildet.
+N-Gramme zerteilen die Intervalle in einzelne Fragmente.
+Im Rahmen dieses Projektes wurden 3er-Fragmente als geeignete Größe auf Basis stichprobenartiger Intervall-Längen identifiziert. Außerdem wird diese Annahme durch Blabal gestützt. [Quelle, S. xy]
+Für jeden Song werden dabei sämtliche 3-Gramme gebildet. Danach werden diese miteinander verglichen und darüber die Schnittmenge ermittelt.
+Das Ähnlichkeitsmaß ergibt sich aus dem sogenannten Dice-Koeffizient:
+%Formel%
+
+**Beispiel**:
 
 ## Access
 Um auf die Daten zugreifen zu können und nach Übereinstimmungen in Songs zu suchen, wird im Folgenden Apache Solr eingesetzt. Im User Interface wird dem Nutzer die Möglichkeit gegeben, einen Künstler und/oder Song seiner Wahl anzugeben, den er mit anderen populären Songs in Hinblick auf Übereinstimmungen in der Akkordfolge untersuchen möchte. Dabei wird der Nutzer durch eine autocomplete-Funktionalität unterstützt, indem er mindestens zwei Zeichen des Künstlers oder Songs eintippt und daraufhin Vorschläge angezeigft bekommt. Diese Funktionalität hat zwei Vorteile. Zum einen werden dadurch Schreibfehler vermieden, zum anderen werden nur die Künstler/Songs dargestellt, die sich auch im System befinden.
