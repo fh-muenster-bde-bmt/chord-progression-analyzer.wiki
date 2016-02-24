@@ -179,7 +179,7 @@ Aufgrund einer Portkollision mit Ambari wurde in der Datei /etc/sysconfig/jenkin
 Nach einem Aufruf des Jenkins im Browser konnte man über "Jenkins verwalten" zu "Plugins verwalten" gelangen. Dort musste in der Lasche "Erweiterte Einstellungen" ebenfalls ein Proxy konfiguriert werden, damit die Plugins "Git plugin" und "GitHub plugin" installiert werden konnten.
 Über "Jenkins verwalten" und "System konfigurieren" muss danach noch eine Maven Version hinzugefügt werden, die anschließend automatisch installiert wird.
 
-Im nächsten Schritt wurde ein Jenkins-Job für ein Maven Projekt angelegt und auf das Repository "git@github.com:...." verwiesen. Ebenso wurde ein SSH-Public-Key auf der Maschine erzeugt, welcher auf GitHub in den Settings hinzugefügt wurde.
+Im nächsten Schritt wurde ein Jenkins-Job für ein Maven Projekt angelegt und auf das Repository "git@github.com:fh-muenster-bde-bmt/chord-progression-analyzer.git" verwiesen. Ebenso wurde ein SSH-Public-Key auf der Maschine erzeugt, welcher auf GitHub in den Settings hinzugefügt wurde.
 
 Eine Ausführung des Jobs lieferte einen Connection Timeout.
 
