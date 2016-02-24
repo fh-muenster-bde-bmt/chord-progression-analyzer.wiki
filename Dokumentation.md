@@ -106,7 +106,7 @@ Shell Action
 >
 Name: "Charts_einlesen"
 >
-Shell Command: "<Verweis auf Hue-Workspace>/getCharts.sh"
+Shell Command: "%Verweis auf Hue-Workspace%/getCharts.sh"
 >
 Files: "%Verweis auf Hue-Workspace%/getCharts.sh"
 
