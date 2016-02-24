@@ -99,7 +99,55 @@ Danach öffnet sich der Workflow Editor. Dort können per Drag&Drop verschiedene
 
 In der Abbildung ist der Workflow grob ersichtlich. Zuerst wird eine XML-Datei mit den Charts von Audioscrobbler eingelesen und im HDFS gespeichert. Danach werden für jeden Song zusätzlich Akkordinformationen ermittelt und als JSON-Datei im HDFS persistiert. Im Anschluss daran liest der Spark Data Processor die Daten ein und speichert sie in HBase sowie als CSV-Datei für Solr. Die beiden letzten Schritte werden parallel abgearbeitet. Einmal wird aus der vormals erzeugten CSV-Datei der Solr Index aktualisiert. Ansonsten wird für die Songs der N-Gramm-Algorithmus ausgeführt und die Ähnlichkeitswerte berechnet sowie gespeichert. 
  
-Für jeden einzelnen Job gibt es eine Bearbeitungsansicht, wo spezifische Einstellungen dafür hinterlegt werden können (z.B. Name, Speicherort, etc.).
+Für jeden einzelnen Job gibt es eine Bearbeitungsansicht, wo spezifische Einstellungen dafür hinterlegt werden können (z.B. Name, Speicherort, etc.). Im Projekt wurden für jeden Job folgende Einstellungen gesetzt:
+
+
+Shell Action 
+>
+Name: "Charts_einlesen"
+>
+Shell Command: "<Verweis auf Hue-Workspace>/getCharts.sh"
+>
+Files: "%Verweis auf Hue-Workspace%/getCharts.sh"
+
+Java Action
+
+> Name: "Daten_konsolidieren"
+
+> Jar Name: "%Verweis auf Hue-Workspace%/fetcher.jar"
+
+> Main class: "de.fh_muenster.fetcher.App"
+
+Shell Action
+
+> Name: "Spark_Data_Processor"
+
+> Shell command: "%Verweis auf Hue-Workspace%/sparkDataProcessor.sh"
+
+> Files: "<Verweis auf Hue-Workspace>/sparkDataProcessor.sh"
+
+Shell Action
+
+> Name: "Solr_Index_generieren"
+
+> Shell Command: "<Verweis auf Hue-Workspace>/solrIndexGenerator.sh"
+
+> Files: 
+
+> "<Verweis auf Hue-Workspace>/solrIndexGenerator.sh"
+> "/tmp/songData/solr.csv"
+
+Shell Action
+
+> Name: "Spark_Pattern_Detector"
+
+> Shell Command: "<Verweis auf Hue-Workspace>/sparkPatternDetector.sh"
+
+> Files: "<Verweis auf Hue-Workspace>/sparkPatternDetector.sh"
+
+Der Hue-Workspace für den Workflow kann über das Ordner-Symbol im Workflow Editor erreicht werden. Die einzelnen hochzuladenden Shell-Skripte und JAR-Dateien werden im Repository hinterlegt.
+
+Der letzte Schritt ist die Anlage eines Coordinator, um die Datapipeline zeitgesteuert starten zu können.
 
 ## Production
 Beschreibung von Cluster-Umgebung
