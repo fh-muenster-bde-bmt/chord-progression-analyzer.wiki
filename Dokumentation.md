@@ -232,10 +232,25 @@ Eine Ausführung des Jobs lieferte einen Connection Timeout.
 # Zusammenfassung
 Was haben wir erreicht? Was hat nicht so gut geklappt?
 
-MusicGraph-API liefert nicht zu jedem Song Akkordinformationen (unvollständig)
+Schwierigkeiten und Herausforderungen im Zusammenhang mit Big Data?
+Was passiert, wenn das System skaliert?
+
+Herausforderungen:
+
+* Update Solr Index
+* Spark?
+
+Probleme:
+
+* MusicGraph-API liefert nicht zu jedem Song Akkordinformationen (unvollständig)
+* HBase manchmal stürzt unerwartet ab
+* Oozie erkennt nicht die inhaltlich erfolgreiche Ausführung des Workflows
 
 # Ausblick
 Was muss noch gemacht werden?
+
+Skalierbarkeit 
+(Solr Cloud anstatt einen Solr Core, Daten einspielen parallelisieren, andere APIs verwenden, Komprimierung der Daten)
 
 # Quellen
 [1] http://oozie.apache.org/
