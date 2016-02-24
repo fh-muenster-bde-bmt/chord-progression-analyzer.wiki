@@ -1,9 +1,9 @@
 ##Hinweise
+Folgende Tools wurden eingesetzt:
 * HDP 2.3.1
-* Spring Tool Suite
-* Spring Boot
 * Solr 5.2.1
-* Java JDK
+* Spring Tool Suite 3.7.2.RELEASE
+* Spring Boot
 
 
 ##Solr Core anlegen
