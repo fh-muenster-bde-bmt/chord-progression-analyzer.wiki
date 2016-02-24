@@ -7,7 +7,6 @@ Mit unserem Projekt möchten wir ein prototypisches System entwickeln, mit dem A
 # Konzeption und Umsetzung der Toolkette
 In der folgenden Abbildung ist die Toolkette der dafür notwendigen Big Data-Infrastruktur skizziert.
 
-![Toolkette](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/architektur.png)
 [![Toolkette](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/architektur.png)](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/architektur.png)
 
 Die einzelnen Phasen der Verarbeitung werden in den folgenden Unterkapiteln nähern erläutert.
