@@ -91,8 +91,9 @@ Oozie ist ein zeit- und ereignisgesteuertes Workflow-Management-System, welches 
 
 Zur Verwaltung der Oozie Workflows wird das webbasierte Tool _Hue_ verwendet anstatt einer Ausführung auf der Konsole.
 
-Im ersten Schritt wird der Workflow Editor in Hue (http://10.60.67.3:8000/oozie/list_workflows/) aufgerufen. Dort muss ein neuer Workflow erstellt werden.
-
+Im ersten Schritt wird die Workflow Übersicht in Hue (http://10.60.67.3:8000/oozie/list_workflows/) aufgerufen. Dort muss ein neuer Workflow erstellt werden (Klick auf "Create").
+Danach öffnet sich der Workflow Editor. Dort können per Drag&Drop verschiedene Jobs in den Workflow eingebunden und konfiguriert werden.
+Für das Projekt wurden hauptsächlich Shell- und Java-Jobs verwendet.
 
 ## Production
 Beschreibung von Cluster-Umgebung
