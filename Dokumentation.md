@@ -150,6 +150,15 @@ Der Hue-Workspace für den Workflow kann über das Ordner-Symbol im Workflow Edi
 
 Der letzte Schritt ist die Anlage eines Coordinator, um die Datapipeline zeitgesteuert starten zu können. Auch das kann über Hue erfolgen. Dafür wird die Coordinator Übersicht geöffnet (http://10.60.67.3:8000/oozie/list_coordinators/) und mit einem Klick auf "Create" ein neuer Coordinator erzeugt.
 
+Dort muss ein Name für den Coordinator angegeben werden sowie der auszuführende Workflow ausgewählt werden.
+Danach kann der Zeitraum definiert werden, in welchem der Coordinator laufen soll.
+Neben der Zeitzone kann dort eingestellt werden, zu welcher Uhrzeit der Workflow periodisch ausgeführt werden soll (z.B. 2 Uhr nachts).
+Im Anschluss die restlichen Einstellungen bestätigen und den Coordinator speichern.
+Per Klick auf "Submit" wird der Coordinator aktiviert.
+
+![Workflow erfolgreich ausgeführt](https://github.com/fh-muenster-bde-bmt/chord-progression-analyzer/raw/master/images/WorkflowSuccessful.png)
+
+Die Ausführung des Workflows konnte insgesamt erfolgreich durchlaufen werden (vgl. Abbildung oben).
 
 ## Production
 Beschreibung von Cluster-Umgebung
