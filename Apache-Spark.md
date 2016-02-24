@@ -31,7 +31,7 @@ In der verwendeten Hadoop-Distribution HDP 2.3.1 liegt Apache Spark allerding nu
 - Spark-Dateien von der Apache Spark Webseite (http://spark.apache.org/downloads.html)herunterladen und an einem beliebigen Ort entpacken.
 
 - YARN_CONF_DIR festlegen  
-`export YARN_CONF_DIR=/etc/hadoop/conf`
+```export YARN_CONF_DIR=/etc/hadoop/conf```
 
 - Überprüfen, ob die folgenden Dateien im YARN_CONF_DIR vorhanden sind:
 	- 	yarn-site.xml
@@ -40,7 +40,7 @@ In der verwendeten Hadoop-Distribution HDP 2.3.1 liegt Apache Spark allerding nu
 	- 	mapred-site.xml
 	- 	topology_script.py
 
-- Im SPARK_HOME/conf Ordner die Datei java-opts anlegen und die ebntsprechende HDP Version eintragen:
+- Im SPARK_HOME/conf Ordner die Datei java-opts anlegen und die ebntsprechende HDP Version eintragen:  
 		```-Dhdp.version=2.3.0.0-2557```
 	- Die -Dhdp.version des Cluster kann mit folgendem Befehl herausgefunden werden  
 			```hdp-select status hadoop-client```
