@@ -146,7 +146,7 @@ Shell Action
 
 > Files: "%Verweis auf Hue-Workspace%/sparkPatternDetector.sh"
 
-Der Hue-Workspace für den Workflow kann über das Ordner-Symbol im Workflow Editor erreicht werden. Die einzelnen hochzuladenden Shell-Skripte und JAR-Dateien werden im Repository hinterlegt.
+Der Hue-Workspace für den Workflow kann über das Ordner-Symbol im Workflow Editor erreicht werden. Die einzelnen hochzuladenden Shell-Skripte werden im Repository unter /oozie hinterlegt. Je nach Ausführungsumgebung müssen in den Shell-Skripten evtl. Pfade angepasst werden (z.B. Speicherorte für JARs).
 
 Der letzte Schritt ist die Anlage eines Coordinator, um die Datapipeline zeitgesteuert starten zu können. Auch das kann über Hue erfolgen. Dafür wird die Coordinator Übersicht geöffnet (http://10.60.67.3:8000/oozie/list_coordinators/) und mit einem Klick auf "Create" ein neuer Coordinator erzeugt.
 
